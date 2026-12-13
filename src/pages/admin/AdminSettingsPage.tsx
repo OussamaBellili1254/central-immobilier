@@ -124,13 +124,13 @@ export function AdminSettingsPage() {
               <input type="email" className="input-field" value={form.email} onChange={(e) => set('email', e.target.value)} placeholder="contact@..." />
             </Field>
             <Field label="Téléphone principal">
-              <input className="input-field" value={form.phone} onChange={(e) => set('phone', e.target.value)} placeholder="+216 XX XXX XXX" />
+              <input className="input-field" value={form.phone} onChange={(e) => set('phone', e.target.value)} placeholder="+216 20 320 948" />
             </Field>
             <Field label="Téléphone secondaire">
               <input className="input-field" value={form.phone_secondary} onChange={(e) => set('phone_secondary', e.target.value)} placeholder="+216 XX XXX XXX" />
             </Field>
-            <Field label="WhatsApp" hint="Numéro au format international, ex. +21650123456">
-              <input className="input-field" value={form.whatsapp} onChange={(e) => set('whatsapp', e.target.value)} placeholder="+216..." />
+            <Field label="WhatsApp" hint="Numéro au format international, ex. +21620320948">
+              <input className="input-field" value={form.whatsapp} onChange={(e) => set('whatsapp', e.target.value)} placeholder="+216 20 320 948" />
             </Field>
             <Field label="Ville / Pays">
               <input className="input-field" value={form.city} onChange={(e) => set('city', e.target.value)} placeholder="Tunisie" />

@@ -19,7 +19,7 @@ export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
   const { settings } = useSiteSettings();
-  const phone = settings.phone || '+216 00 000 000';
+  const phone = settings.phone || '+216 20 320 948';
 
   const isHome = location.pathname === '/';
   const transparent = isHome && !scrolled && !mobileOpen;
@@ -215,23 +215,18 @@ function isNavActive(to: string, pathname: string, search: string): boolean {
 
 function BrandMark({ light }: { light: boolean }) {
   return (
-    <div className="flex flex-col leading-none">
-      <span
-        className={cn(
-          'font-serif text-[22px] sm:text-[26px] font-semibold tracking-[0.08em] transition-colors duration-300',
-          light ? 'text-white' : 'text-navy-900'
-        )}
-      >
-        CENTRAL
-      </span>
-      <span
-        className={cn(
-          'mt-1 text-[9px] sm:text-[10px] font-semibold tracking-[0.36em] uppercase transition-colors duration-300',
-          light ? 'text-white/70' : 'text-sand-500'
-        )}
-      >
-        Immobilier
-      </span>
-    </div>
+    <img
+      src="/central-immobilier-logo.png"
+      alt="CENTRAL IMMOBILIER"
+      className="h-12 sm:h-[52px] lg:h-[60px] w-auto select-none transition-[filter,opacity] duration-300"
+      style={{
+        filter: light
+          ? 'drop-shadow(0 1px 10px rgba(0,0,0,0.18))'
+          : 'brightness(0) saturate(100%) invert(11%) sepia(52%) saturate(686%) hue-rotate(173deg) brightness(94%) contrast(95%)',
+      }}
+      draggable={false}
+      decoding="async"
+      fetchPriority="high"
+    />
   );
 }

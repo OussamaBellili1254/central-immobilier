@@ -25,13 +25,15 @@ export function Footer() {
         <div className="grid grid-cols-1 gap-12 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
           {/* Brand */}
           <div className="lg:col-span-4">
-            <Link to="/" className="inline-flex flex-col leading-none">
-              <span className="font-serif text-[28px] font-semibold tracking-[0.08em] text-white">
-                CENTRAL
-              </span>
-              <span className="mt-1.5 text-[10px] font-semibold tracking-[0.36em] uppercase text-white/55">
-                Immobilier
-              </span>
+            <Link to="/" className="inline-flex" aria-label="CENTRAL IMMOBILIER - Accueil">
+              <img
+                src="/central-immobilier-logo.png"
+                alt="CENTRAL IMMOBILIER"
+                className="h-14 sm:h-16 w-auto select-none"
+                loading="lazy"
+                decoding="async"
+                draggable={false}
+              />
             </Link>
             <p className="mt-6 max-w-sm text-[15px] leading-relaxed text-white/68">
               {settings.description ||

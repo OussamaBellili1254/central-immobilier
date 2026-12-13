@@ -6,8 +6,8 @@ export const BRAND = {
   tagline: 'Votre projet immobilier commence ici.',
   subtitle: 'Découvrez une sélection de biens immobiliers en vente et en location en Tunisie.',
   email: 'oussamabellili@outlook.com',
-  phone: '+216 00 000 000',
-  whatsapp: '+21600000000',
+  phone: '+216 20 320 948',
+  whatsapp: '+21620320948',
   address: 'Tunis, Tunisie',
   city: 'Tunis',
 };

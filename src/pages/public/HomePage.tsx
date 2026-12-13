@@ -1,19 +1,18 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   ArrowRight,
   ArrowUpRight,
   MapPin,
   Search,
-  Home as HomeIcon,
   Building2,
   KeyRound,
   ShieldCheck,
   Handshake,
   Clock3,
   ChevronRight,
+  ChevronLeft,
   Phone,
-  Quote,
 } from 'lucide-react';
 import { Seo } from '@/components/seo/Seo';
 import { useSiteSettings } from '@/hooks/useSiteSettings';
@@ -23,8 +22,33 @@ import { CATEGORIES, CITIES, TRANSACTION_TYPES } from '@/lib/constants';
 import { formatPrice, formatSurface, propertyLocation, cn } from '@/lib/format';
 import { PropertyCard, PropertyCardSkeleton } from '@/components/property/PropertyCard';
 
-const HERO_IMAGE =
-  'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=2000&auto=format&fit=crop';
+const HERO_SLIDES = [
+  {
+    src: 'https://images.unsplash.com/photo-1613490493576-7fde63acd811?q=80&w=2000&auto=format&fit=crop',
+    alt: 'Villa de luxe moderne avec piscine en Tunisie',
+    position: 'center 45%',
+  },
+  {
+    src: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=2000&auto=format&fit=crop',
+    alt: 'Architecture immobilière de luxe contemporaine',
+    position: 'center 50%',
+  },
+  {
+    src: 'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=2000&auto=format&fit=crop',
+    alt: 'Salon élégant dans une propriété haut de gamme',
+    position: 'center 55%',
+  },
+  {
+    src: 'https://images.unsplash.com/photo-1600585154526-990dced4db0d?q=80&w=2000&auto=format&fit=crop',
+    alt: 'Maison moderne avec jardin en Tunisie',
+    position: 'center 48%',
+  },
+  {
+    src: 'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?q=80&w=2000&auto=format&fit=crop',
+    alt: 'Appartement moderne et lumineux',
+    position: 'center 50%',
+  },
+];
 
 const CATEGORY_IMAGES: Record<string, string> = {
   appartement:
@@ -117,6 +141,38 @@ function Hero({ settings }: { settings: { hero_title: string; hero_subtitle: str
   const [transaction, setTransaction] = useState('');
   const [category, setCategory] = useState('');
   const [city, setCity] = useState('');
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const [navKey, setNavKey] = useState(0);
+  const timerRef = useRef<number | null>(null);
+  const touchStartX = useRef<number | null>(null);
+
+  const slideCount = HERO_SLIDES.length;
+
+  const goTo = useCallback((index: number) => {
+    setCurrentSlide((index + slideCount) % slideCount);
+    setNavKey((k) => k + 1);
+  }, [slideCount]);
+
+  const next = useCallback(() => goTo(currentSlide + 1), [currentSlide, goTo]);
+  const prev = useCallback(() => goTo(currentSlide - 1), [currentSlide, goTo]);
+
+  useEffect(() => {
+    if (isPaused) return;
+    timerRef.current = window.setInterval(() => {
+      setCurrentSlide((i) => (i + 1) % slideCount);
+    }, 5500);
+    return () => {
+      if (timerRef.current) window.clearInterval(timerRef.current);
+    };
+  }, [isPaused, slideCount, navKey]);
+
+  // Preload next slide image
+  useEffect(() => {
+    const nextIndex = (currentSlide + 1) % slideCount;
+    const img = new Image();
+    img.src = HERO_SLIDES[nextIndex].src;
+  }, [currentSlide, slideCount]);
 
   const onSearch = (e: React.FormEvent) => {
     e.preventDefault();
@@ -128,22 +184,83 @@ function Hero({ settings }: { settings: { hero_title: string; hero_subtitle: str
     navigate(`/biens${qs ? `?${qs}` : ''}`);
   };
 
+  const onTouchStart = (e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0].clientX;
+  };
+  const onTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX.current === null) return;
+    const delta = e.changedTouches[0].clientX - touchStartX.current;
+    if (Math.abs(delta) > 40) {
+      if (delta < 0) next();
+      else prev();
+    }
+    touchStartX.current = null;
+  };
+
   return (
-    <section className="relative min-h-[92vh] lg:min-h-[96vh] flex items-end overflow-hidden bg-navy-900">
-      {/* Background */}
-      <div className="absolute inset-0">
-        <img
-          src={HERO_IMAGE}
-          alt="Propriété d'exception en Tunisie"
-          className="h-full w-full object-cover scale-[1.02] animate-[heroBreath_18s_ease-in-out_infinite_alternate]"
-          fetchPriority="high"
-          decoding="async"
-        />
+    <section
+      className="relative min-h-[92vh] lg:min-h-[96vh] flex items-end overflow-hidden bg-navy-900"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      onTouchStart={onTouchStart}
+      onTouchEnd={onTouchEnd}
+      aria-roledescription="carousel"
+      aria-label="Sélection de biens immobiliers"
+    >
+      {/* Slides */}
+      <div className="absolute inset-0" aria-live="off">
+        {HERO_SLIDES.map((slide, index) => (
+          <div
+            key={slide.src}
+            className={cn(
+              'absolute inset-0 transition-opacity duration-[1200ms] ease-in-out',
+              index === currentSlide ? 'opacity-100' : 'opacity-0'
+            )}
+            aria-hidden={index !== currentSlide}
+          >
+            <img
+              src={slide.src}
+              alt={slide.alt}
+              className={cn(
+                'h-full w-full object-cover transition-transform duration-[7000ms] ease-out',
+                index === currentSlide ? 'scale-[1.06]' : 'scale-[1.01]'
+              )}
+              style={{ objectPosition: slide.position }}
+              fetchPriority={index === 0 ? 'high' : 'auto'}
+              loading={index === 0 ? 'eager' : 'lazy'}
+              decoding="async"
+              draggable={false}
+            />
+          </div>
+        ))}
+        {/* Overlays */}
         <div className="absolute inset-0 bg-gradient-to-r from-navy-950/78 via-navy-950/52 to-navy-950/18" />
-        <div className="absolute inset-0 bg-gradient-to-t from-navy-950/55 via-transparent to-navy-950/20" />
+        <div className="absolute inset-0 bg-gradient-to-t from-navy-950/60 via-transparent to-navy-950/20" />
       </div>
 
-      <div className="relative container-page pt-32 pb-10 sm:pb-14 lg:pt-40 lg:pb-16 w-full">
+      {/* Side arrows */}
+      <div className="pointer-events-none absolute inset-x-0 top-[34%] sm:top-[40%] z-20 flex items-center justify-between px-3 sm:px-4 lg:px-6">
+        <button
+          type="button"
+          onClick={prev}
+          className="pointer-events-auto inline-flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-full border border-white/30 bg-navy-950/20 text-white backdrop-blur-sm transition-all duration-200 hover:bg-white hover:text-navy-900 hover:border-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+          aria-label="Photo précédente"
+        >
+          <ChevronLeft size={20} className="sm:hidden" />
+          <ChevronLeft size={22} className="hidden sm:block" />
+        </button>
+        <button
+          type="button"
+          onClick={next}
+          className="pointer-events-auto inline-flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-full border border-white/30 bg-navy-950/20 text-white backdrop-blur-sm transition-all duration-200 hover:bg-white hover:text-navy-900 hover:border-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+          aria-label="Photo suivante"
+        >
+          <ChevronRight size={20} className="sm:hidden" />
+          <ChevronRight size={22} className="hidden sm:block" />
+        </button>
+      </div>
+
+      <div className="relative z-10 container-page pt-32 pb-10 sm:pb-14 lg:pt-40 lg:pb-16 w-full">
         <div className="max-w-3xl">
           <p className="eyebrow eyebrow-light fade-in-up" style={{ animationDelay: '0.05s' }}>
             Agence immobilière en Tunisie
@@ -152,32 +269,53 @@ function Hero({ settings }: { settings: { hero_title: string; hero_subtitle: str
             className="mt-6 font-serif text-[2.4rem] leading-[1.06] tracking-[-0.01em] text-white sm:text-6xl lg:text-[4.5rem] xl:text-[5rem] fade-in-up"
             style={{ animationDelay: '0.15s' }}
           >
-            {settings.hero_title || 'Votre projet immobilier commence ici.'}
+            TROUVEZ VOTRE BIEN IDÉAL
           </h1>
           <p
             className="mt-6 max-w-xl text-[17px] leading-relaxed text-white/78 sm:text-lg fade-in-up"
             style={{ animationDelay: '0.25s' }}
           >
-            {settings.hero_subtitle ||
-              'Découvrez une sélection de biens immobiliers en vente et en location en Tunisie.'}
+            Découvrez notre sélection de biens immobiliers en Tunisie.
           </p>
           <div
             className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center fade-in-up"
             style={{ animationDelay: '0.35s' }}
           >
             <Link to="/biens" className="btn-light">
-              Découvrir nos biens
+              DÉCOUVRIR NOS BIENS
               <ArrowRight size={16} />
             </Link>
             <Link to="/confier-mon-bien" className="btn-ghost-light">
-              Confier mon bien
+              CONFIER MON BIEN
             </Link>
           </div>
         </div>
 
+        {/* Carousel pagination */}
+        <div className="mt-8 flex items-center gap-4 fade-in-up" style={{ animationDelay: '0.42s' }}>
+          <div className="flex items-center gap-2.5" aria-label="Navigation du carrousel">
+            {HERO_SLIDES.map((slide, index) => (
+              <button
+                key={slide.src}
+                type="button"
+                onClick={() => goTo(index)}
+                aria-label={`Afficher la photo ${index + 1}`}
+                aria-current={index === currentSlide ? 'true' : undefined}
+                className={cn(
+                  'h-[3px] rounded-full transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70',
+                  index === currentSlide ? 'w-10 bg-white' : 'w-5 bg-white/40 hover:bg-white/70'
+                )}
+              />
+            ))}
+          </div>
+          <span className="text-[11px] font-medium tracking-[0.18em] text-white/60 tabular-nums">
+            {String(currentSlide + 1).padStart(2, '0')} / {String(slideCount).padStart(2, '0')}
+          </span>
+        </div>
+
         {/* Search bar */}
         <div
-          className="mt-14 lg:mt-20 bg-white shadow-lift rounded-[2px] p-4 sm:p-5 lg:p-6 max-w-5xl fade-in-up"
+          className="mt-10 lg:mt-14 bg-white shadow-lift rounded-[2px] p-4 sm:p-5 lg:p-6 max-w-5xl fade-in-up"
           style={{ animationDelay: '0.5s' }}
         >
           <form onSubmit={onSearch} className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_auto] lg:items-end">
@@ -243,12 +381,6 @@ function Hero({ settings }: { settings: { hero_title: string; hero_subtitle: str
         </div>
       </div>
 
-      <style>{`
-        @keyframes heroBreath {
-          0% { transform: scale(1.02); }
-          100% { transform: scale(1.06); }
-        }
-      `}</style>
     </section>
   );
 }
