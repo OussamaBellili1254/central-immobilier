@@ -4,6 +4,7 @@ import { Seo } from '@/components/seo/Seo';
 import { useSiteSettings } from '@/hooks/useSiteSettings';
 import { supabase } from '@/lib/supabase';
 import { getWhatsAppLink, getTelLink, getMailtoLink } from '@/lib/format';
+import { Reveal } from '@/components/motion/reveal';
 
 export function ContactPage() {
   const { settings } = useSiteSettings();
@@ -18,13 +19,15 @@ export function ContactPage() {
       <section className="bg-navy-900 text-white py-14 sm:py-16 lg:py-20 relative overflow-hidden">
         <div className="absolute inset-0 opacity-[0.07]" style={{ backgroundImage: 'linear-gradient(135deg, #fff 1px, transparent 1px)', backgroundSize: '32px 32px' }} />
         <div className="container-page relative">
-          <p className="eyebrow eyebrow-light">Contact</p>
-          <h1 className="mt-5 font-serif text-4xl sm:text-5xl lg:text-[3.5rem] leading-tight">
-            Parlons de votre projet
-          </h1>
-          <p className="mt-5 text-white/72 text-[17px] leading-relaxed max-w-2xl">
-            Une question, un projet d'achat, de vente ou de location ? Notre équipe vous accompagne avec réactivité et discrétion.
-          </p>
+          <Reveal>
+            <p className="eyebrow eyebrow-light">Contact</p>
+            <h1 className="mt-5 font-serif text-4xl sm:text-5xl lg:text-[3.5rem] leading-tight">
+              Parlons de votre projet
+            </h1>
+            <p className="mt-5 text-white/72 text-[17px] leading-relaxed max-w-2xl">
+              Une question, un projet d'achat, de vente ou de location ? Notre équipe vous accompagne avec réactivité et discrétion.
+            </p>
+          </Reveal>
         </div>
       </section>
 
@@ -32,7 +35,7 @@ export function ContactPage() {
         <div className="container-page">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
             {/* Contact info */}
-            <div className="lg:col-span-5">
+            <Reveal className="lg:col-span-5">
               <p className="eyebrow">Nos coordonnées</p>
               <h2 className="heading-section mt-5 text-3xl sm:text-4xl">
                 Restons en contact
@@ -86,17 +89,19 @@ export function ContactPage() {
                   <ArrowRight size={15} />
                 </a>
               </div>
-            </div>
+            </Reveal>
 
             {/* Form */}
             <div className="lg:col-span-7">
-              <div className="bg-white border border-sand-200 p-6 sm:p-8 lg:p-10">
-                <p className="font-serif text-2xl sm:text-3xl text-navy-900">Envoyez-nous un message</p>
-                <p className="mt-3 text-sand-600 leading-relaxed">
-                  Remplissez le formulaire ci-dessous et nous vous recontacterons rapidement.
-                </p>
-                <ContactForm />
-              </div>
+              <Reveal delay={0.1}>
+                <div className="bg-white border border-sand-200 p-6 sm:p-8 lg:p-10">
+                  <p className="font-serif text-2xl sm:text-3xl text-navy-900">Envoyez-nous un message</p>
+                  <p className="mt-3 text-sand-600 leading-relaxed">
+                    Remplissez le formulaire ci-dessous et nous vous recontacterons rapidement.
+                  </p>
+                  <ContactForm />
+                </div>
+              </Reveal>
             </div>
           </div>
         </div>

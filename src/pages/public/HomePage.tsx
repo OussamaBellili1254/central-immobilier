@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { motion } from 'framer-motion';
+import { Reveal, Stagger, StaggerItem } from '@/components/motion/reveal';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -275,37 +277,53 @@ function Hero({ settings }: { settings: { hero_title: string; hero_subtitle: str
 
       <div className="relative z-10 container-page pt-32 pb-10 sm:pb-14 lg:pt-40 lg:pb-16 w-full">
         <div className="max-w-3xl">
-          <p className="eyebrow eyebrow-light fade-in-up" style={{ animationDelay: '0.05s' }}>
+          <motion.p
+            className="eyebrow eyebrow-light"
+            initial={reducedMotion ? false : { opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+          >
             Agence immobilière en Tunisie
-          </p>
-          <h1
-            className="mt-6 font-serif text-[2.4rem] leading-[1.06] tracking-[-0.01em] text-white sm:text-6xl lg:text-[4.5rem] xl:text-[5rem] fade-in-up"
-            style={{ animationDelay: '0.15s' }}
+          </motion.p>
+          <motion.h1
+            className="mt-6 font-serif text-[2.4rem] leading-[1.06] tracking-[-0.01em] text-white sm:text-6xl lg:text-[4.5rem] xl:text-[5rem]"
+            initial={reducedMotion ? false : { opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.9, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
           >
             TROUVEZ VOTRE BIEN IDÉAL
-          </h1>
-          <p
-            className="mt-6 max-w-xl text-[17px] leading-relaxed text-white/78 sm:text-lg fade-in-up"
-            style={{ animationDelay: '0.25s' }}
+          </motion.h1>
+          <motion.p
+            className="mt-6 max-w-xl text-[17px] leading-relaxed text-white/78 sm:text-lg"
+            initial={reducedMotion ? false : { opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.38, ease: [0.22, 1, 0.36, 1] }}
           >
             Découvrez notre sélection de biens immobiliers en Tunisie.
-          </p>
-          <div
-            className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center fade-in-up"
-            style={{ animationDelay: '0.35s' }}
+          </motion.p>
+          <motion.div
+            className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center"
+            initial={reducedMotion ? false : { opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, delay: 0.54, ease: [0.22, 1, 0.36, 1] }}
           >
-            <Link to="/biens" className="btn-light">
-              DÉCOUVRIR NOS BIENS
-              <ArrowRight size={16} />
+            <Link to="/biens" className="btn-light group/cta">
+              <span>DÉCOUVRIR NOS BIENS</span>
+              <ArrowRight size={16} className="transition-transform duration-300 group-hover/cta:translate-x-1" />
             </Link>
             <Link to="/confier-mon-bien" className="btn-ghost-light">
               CONFIER MON BIEN
             </Link>
-          </div>
+          </motion.div>
         </div>
 
         {/* Carousel pagination */}
-        <div className="mt-8 flex items-center gap-4 fade-in-up" style={{ animationDelay: '0.42s' }}>
+        <motion.div
+          className="mt-8 flex items-center gap-4"
+          initial={reducedMotion ? false : { opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.68, ease: [0.22, 1, 0.36, 1] }}
+        >
           <div className="flex items-center gap-2.5" aria-label="Navigation du carrousel">
             {HERO_SLIDES.map((slide, index) => (
               <button
@@ -324,12 +342,14 @@ function Hero({ settings }: { settings: { hero_title: string; hero_subtitle: str
           <span className="text-[11px] font-medium tracking-[0.18em] text-white/60 tabular-nums">
             {String(currentSlide + 1).padStart(2, '0')} / {String(slideCount).padStart(2, '0')}
           </span>
-        </div>
+        </motion.div>
 
         {/* Search bar */}
-        <div
-          className="mt-10 lg:mt-14 bg-white shadow-lift rounded-[2px] p-4 sm:p-5 lg:p-6 max-w-5xl fade-in-up"
-          style={{ animationDelay: '0.5s' }}
+        <motion.div
+          className="mt-10 lg:mt-14 bg-white shadow-lift rounded-[2px] p-4 sm:p-5 lg:p-6 max-w-5xl"
+          initial={reducedMotion ? false : { opacity: 0, y: 28 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, delay: 0.82, ease: [0.22, 1, 0.36, 1] }}
         >
           <form onSubmit={onSearch} className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-[1fr_1fr_1fr_auto] lg:items-end">
             <div>
@@ -391,7 +411,7 @@ function Hero({ settings }: { settings: { hero_title: string; hero_subtitle: str
               Rechercher
             </button>
           </form>
-        </div>
+        </motion.div>
       </div>
 
     </section>
@@ -408,19 +428,21 @@ function TrustBar() {
   return (
     <div className="bg-white border-b border-sand-200">
       <div className="container-page py-6 lg:py-7">
-        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+        <Stagger className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8" stagger={0.08}>
           {items.map((item) => {
             const Icon = item.icon;
             return (
-              <div key={item.label} className="flex items-center gap-4">
-                <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-sand-100 text-navy-900">
-                  <Icon size={20} strokeWidth={1.4} />
+              <StaggerItem key={item.label} y={16} duration={0.6}>
+                <div className="flex items-center gap-4">
+                  <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full bg-sand-100 text-navy-900">
+                    <Icon size={20} strokeWidth={1.4} />
+                  </div>
+                  <p className="text-sm font-medium text-navy-900 leading-snug">{item.label}</p>
                 </div>
-                <p className="text-sm font-medium text-navy-900 leading-snug">{item.label}</p>
-              </div>
+              </StaggerItem>
             );
           })}
-        </div>
+        </Stagger>
       </div>
     </div>
   );
@@ -432,7 +454,7 @@ function FeaturedSection({ properties, loading }: { properties: Property[]; load
     <section className="section-pad bg-sand-50">
       <div className="container-page">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between mb-12 lg:mb-14">
-          <div className="max-w-2xl">
+          <Reveal className="max-w-2xl">
             <p className="eyebrow">Sélection exclusive</p>
             <h2 className="heading-section mt-5 text-3xl sm:text-4xl lg:text-[2.75rem]">
               Des biens choisis avec exigence
@@ -440,14 +462,16 @@ function FeaturedSection({ properties, loading }: { properties: Property[]; load
             <p className="mt-5 text-[17px] leading-relaxed text-sand-600 max-w-xl">
               Découvrez notre sélection de propriétés en vente et en location, retenues pour leur qualité, leur emplacement et leur potentiel.
             </p>
-          </div>
-          <Link
-            to="/biens"
-            className="inline-flex items-center gap-2 text-[13px] font-semibold tracking-[0.08em] uppercase text-navy-900 hover:text-navy-700 transition-colors self-start md:self-auto group"
-          >
-            Voir tous les biens
-            <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
-          </Link>
+          </Reveal>
+          <Reveal delay={0.1} y={16}>
+            <Link
+              to="/biens"
+              className="inline-flex items-center gap-2 text-[13px] font-semibold tracking-[0.08em] uppercase text-navy-900 hover:text-navy-700 transition-colors self-start md:self-auto group"
+            >
+              Voir tous les biens
+              <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
+            </Link>
+          </Reveal>
         </div>
 
         {loading ? (
@@ -457,13 +481,17 @@ function FeaturedSection({ properties, loading }: { properties: Property[]; load
             ))}
           </div>
         ) : hasItems ? (
-          <div className="grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
+          <Stagger className="grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3" stagger={0.12}>
             {properties.map((p) => (
-              <PropertyCard key={p.id} property={p} />
+              <StaggerItem key={p.id} className="h-full">
+                <PropertyCard property={p} className="h-full" />
+              </StaggerItem>
             ))}
-          </div>
+          </Stagger>
         ) : (
-          <FeaturedEmptyState />
+          <Reveal>
+            <FeaturedEmptyState />
+          </Reveal>
         )}
       </div>
     </section>
@@ -508,7 +536,7 @@ function CategoriesSection() {
   return (
     <section className="section-pad bg-white">
       <div className="container-page">
-        <div className="max-w-2xl mb-12 lg:mb-14">
+        <Reveal className="max-w-2xl mb-12 lg:mb-14">
           <p className="eyebrow">Types de biens</p>
           <h2 className="heading-section mt-5 text-3xl sm:text-4xl lg:text-[2.75rem]">
             Un bien pour chaque projet
@@ -516,39 +544,40 @@ function CategoriesSection() {
           <p className="mt-5 text-[17px] leading-relaxed text-sand-600">
             Que vous recherchiez une résidence, un espace professionnel ou un terrain, nous vous accompagnons dans chaque typologie de bien.
           </p>
-        </div>
+        </Reveal>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <Stagger className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3" stagger={0.1}>
           {display.map((cat) => (
-            <Link
-              key={cat.value}
-              to={`/biens?category=${cat.value}`}
-              className="group relative min-h-[260px] sm:min-h-[300px] overflow-hidden bg-navy-900 flex items-end p-7"
-            >
-              <img
-                src={CATEGORY_IMAGES[cat.value]}
-                alt={cat.label}
-                loading="lazy"
-                className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-navy-950/75 via-navy-950/25 to-navy-950/10 group-hover:from-navy-950/80 transition-colors duration-300" />
-              <div className="relative flex items-end justify-between w-full gap-4">
-                <div>
-                  <p className="font-serif text-2xl sm:text-[1.7rem] text-white">{cat.label}</p>
-                  <p className="mt-2 text-sm text-white/70 inline-flex items-center gap-2">
-                    Découvrir
-                    <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
-                  </p>
+            <StaggerItem key={cat.value} className="h-full">
+              <Link
+                to={`/biens?category=${cat.value}`}
+                className="group relative min-h-[260px] sm:min-h-[300px] h-full overflow-hidden bg-navy-900 flex items-end p-7"
+              >
+                <img
+                  src={CATEGORY_IMAGES[cat.value]}
+                  alt={cat.label}
+                  loading="lazy"
+                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-navy-950/75 via-navy-950/25 to-navy-950/10 group-hover:from-navy-950/80 transition-colors duration-300" />
+                <div className="relative flex items-end justify-between w-full gap-4">
+                  <div>
+                    <p className="font-serif text-2xl sm:text-[1.7rem] text-white">{cat.label}</p>
+                    <p className="mt-2 text-sm text-white/70 inline-flex items-center gap-2">
+                      Découvrir
+                      <ArrowRight size={14} className="transition-transform group-hover:translate-x-1" />
+                    </p>
+                  </div>
+                  <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center border border-white/35 text-white transition-all duration-300 group-hover:bg-white group-hover:text-navy-900">
+                    <ArrowUpRight size={17} />
+                  </span>
                 </div>
-                <span className="flex h-10 w-10 flex-shrink-0 items-center justify-center border border-white/35 text-white transition-all duration-300 group-hover:bg-white group-hover:text-navy-900">
-                  <ArrowUpRight size={17} />
-                </span>
-              </div>
-            </Link>
+              </Link>
+            </StaggerItem>
           ))}
-        </div>
+        </Stagger>
 
-        <div className="mt-8 flex flex-wrap gap-x-6 gap-y-3">
+        <Reveal className="mt-8 flex flex-wrap gap-x-6 gap-y-3" delay={0.1} y={14}>
           {CATEGORIES.slice(6).map((cat) => (
             <Link
               key={cat.value}
@@ -559,7 +588,7 @@ function CategoriesSection() {
               <ChevronRight size={14} className="text-sand-400" />
             </Link>
           ))}
-        </div>
+        </Reveal>
       </div>
     </section>
   );
@@ -597,7 +626,7 @@ function WhyChooseUsSection() {
     <section className="section-pad bg-navy-900 text-white overflow-hidden">
       <div className="container-page">
         <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-10">
-          <div className="lg:col-span-4">
+          <Reveal className="lg:col-span-4">
             <p className="eyebrow eyebrow-light">Pourquoi nous choisir</p>
             <h2 className="mt-5 font-serif text-3xl sm:text-4xl lg:text-[2.75rem] leading-[1.12] text-white">
               Une agence qui place votre projet au centre.
@@ -607,28 +636,30 @@ function WhyChooseUsSection() {
             </p>
             <Link
               to="/a-propos"
-              className="mt-9 inline-flex items-center gap-2 text-[13px] font-semibold tracking-[0.08em] uppercase text-white border-b border-white/30 pb-1 hover:border-white transition-colors"
+              className="mt-9 inline-flex items-center gap-2 text-[13px] font-semibold tracking-[0.08em] uppercase text-white border-b border-white/30 pb-1 hover:border-white transition-colors group"
             >
               Découvrir l’agence
-              <ArrowRight size={15} />
+              <ArrowRight size={15} className="transition-transform duration-300 group-hover:translate-x-1" />
             </Link>
-          </div>
+          </Reveal>
 
           <div className="lg:col-span-8">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-px bg-white/10 border border-white/10">
+            <Stagger className="grid grid-cols-1 sm:grid-cols-2 gap-px bg-white/10 border border-white/10" stagger={0.1}>
               {items.map((item) => {
                 const Icon = item.icon;
                 return (
-                  <div key={item.title} className="bg-navy-900 p-7 sm:p-8">
-                    <div className="flex h-12 w-12 items-center justify-center border border-white/15 text-gold-400">
-                      <Icon size={22} strokeWidth={1.4} />
+                  <StaggerItem key={item.title} y={18}>
+                    <div className="bg-navy-900 p-7 sm:p-8 h-full">
+                      <div className="flex h-12 w-12 items-center justify-center border border-white/15 text-gold-400">
+                        <Icon size={22} strokeWidth={1.4} />
+                      </div>
+                      <h3 className="mt-6 font-serif text-2xl text-white">{item.title}</h3>
+                      <p className="mt-3 text-[15px] leading-relaxed text-white/65">{item.description}</p>
                     </div>
-                    <h3 className="mt-6 font-serif text-2xl text-white">{item.title}</h3>
-                    <p className="mt-3 text-[15px] leading-relaxed text-white/65">{item.description}</p>
-                  </div>
+                  </StaggerItem>
                 );
               })}
-            </div>
+            </Stagger>
           </div>
         </div>
       </div>
@@ -643,7 +674,7 @@ function LatestSection({ properties, loading }: { properties: Property[]; loadin
     <section className="section-pad bg-sand-50">
       <div className="container-page">
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between mb-12 lg:mb-14">
-          <div className="max-w-2xl">
+          <Reveal className="max-w-2xl">
             <p className="eyebrow">Nos dernières offres</p>
             <h2 className="heading-section mt-5 text-3xl sm:text-4xl lg:text-[2.75rem]">
               Les nouveautés du moment
@@ -651,14 +682,16 @@ function LatestSection({ properties, loading }: { properties: Property[]; loadin
             <p className="mt-5 text-[17px] leading-relaxed text-sand-600 max-w-xl">
               Retrouvez les derniers biens ajoutés à notre catalogue, en vente et en location.
             </p>
-          </div>
-          <Link
-            to="/biens"
-            className="inline-flex items-center gap-2 text-[13px] font-semibold tracking-[0.08em] uppercase text-navy-900 hover:text-navy-700 transition-colors self-start md:self-auto group"
-          >
-            Explorer le catalogue
-            <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
-          </Link>
+          </Reveal>
+          <Reveal delay={0.1} y={16}>
+            <Link
+              to="/biens"
+              className="inline-flex items-center gap-2 text-[13px] font-semibold tracking-[0.08em] uppercase text-navy-900 hover:text-navy-700 transition-colors self-start md:self-auto group"
+            >
+              Explorer le catalogue
+              <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
+            </Link>
+          </Reveal>
         </div>
 
         {loading ? (
@@ -668,21 +701,25 @@ function LatestSection({ properties, loading }: { properties: Property[]; loadin
             ))}
           </div>
         ) : hasItems ? (
-          <div className="grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3">
+          <Stagger className="grid grid-cols-1 gap-7 md:grid-cols-2 lg:grid-cols-3" stagger={0.1}>
             {properties.map((p) => (
-              <PropertyCard key={p.id} property={p} />
+              <StaggerItem key={p.id} className="h-full">
+                <PropertyCard property={p} className="h-full" />
+              </StaggerItem>
             ))}
-          </div>
+          </Stagger>
         ) : (
-          <div className="border border-sand-200 bg-white px-8 py-14 text-center">
-            <p className="font-serif text-2xl text-navy-900">De nouveaux biens arrivent bientôt.</p>
-            <p className="mt-3 text-sand-600 max-w-md mx-auto">
-              Notre équipe prépare de nouvelles opportunités. Contactez-nous pour être informé en priorité.
-            </p>
-            <Link to="/contact" className="btn-primary mt-7">
-              Être recontacté
-            </Link>
-          </div>
+          <Reveal>
+            <div className="border border-sand-200 bg-white px-8 py-14 text-center">
+              <p className="font-serif text-2xl text-navy-900">De nouveaux biens arrivent bientôt.</p>
+              <p className="mt-3 text-sand-600 max-w-md mx-auto">
+                Notre équipe prépare de nouvelles opportunités. Contactez-nous pour être informé en priorité.
+              </p>
+              <Link to="/contact" className="btn-primary mt-7">
+                Être recontacté
+              </Link>
+            </div>
+          </Reveal>
         )}
       </div>
     </section>
@@ -693,7 +730,7 @@ function AboutTeaser() {
   return (
     <section className="bg-white">
       <div className="grid grid-cols-1 lg:grid-cols-2 min-h-[560px]">
-        <div className="relative min-h-[360px] lg:min-h-full overflow-hidden">
+        <Reveal className="relative min-h-[360px] lg:min-h-full overflow-hidden" x={-24} y={0} duration={0.9}>
           <img
             src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=1400&auto=format&fit=crop"
             alt="Intérieur élégant"
@@ -710,9 +747,9 @@ function AboutTeaser() {
               L'immobilier en Tunisie, avec exigence et proximité.
             </p>
           </div>
-        </div>
+        </Reveal>
         <div className="flex items-center">
-          <div className="w-full px-6 sm:px-10 lg:px-16 xl:px-20 py-14 lg:py-20 max-w-2xl">
+          <Reveal className="w-full px-6 sm:px-10 lg:px-16 xl:px-20 py-14 lg:py-20 max-w-2xl" delay={0.1}>
             <p className="eyebrow">À propos de l'agence</p>
             <h2 className="heading-section mt-5 text-3xl sm:text-4xl lg:text-[2.75rem]">
               Un partenaire immobilier de confiance en Tunisie.
@@ -731,7 +768,7 @@ function AboutTeaser() {
                 Confier mon bien
               </Link>
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>
@@ -752,7 +789,7 @@ function ContactCta() {
         <div className="absolute inset-0 bg-navy-950/72" />
       </div>
       <div className="relative container-page">
-        <div className="max-w-2xl">
+        <Reveal className="max-w-2xl">
           <p className="eyebrow eyebrow-light">Parlons de votre projet</p>
           <h2 className="mt-5 font-serif text-3xl sm:text-4xl lg:text-5xl leading-tight text-white">
             Vous avez un projet immobilier ?
@@ -761,9 +798,9 @@ function ContactCta() {
             Que vous souhaitiez acheter, louer ou vendre un bien, notre équipe est à votre écoute pour vous accompagner avec professionnalisme.
           </p>
           <div className="mt-10 flex flex-col sm:flex-row gap-4">
-            <Link to="/contact" className="btn-light">
-              Prendre contact
-              <ArrowRight size={16} />
+            <Link to="/contact" className="btn-light group/cta">
+              <span>Prendre contact</span>
+              <ArrowRight size={16} className="transition-transform duration-300 group-hover/cta:translate-x-1" />
             </Link>
             <a
               href={`tel:${settings.phone.replace(/\s/g, '')}`}
@@ -773,7 +810,7 @@ function ContactCta() {
               {settings.phone}
             </a>
           </div>
-        </div>
+        </Reveal>
       </div>
     </section>
   );
