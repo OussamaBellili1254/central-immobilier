@@ -7,7 +7,7 @@ import { Spinner } from '@/components/ui/Spinner';
 import { supabase } from '@/lib/supabase';
 
 export function AdminResetPasswordPage() {
-  const { updatePassword, session, loading } = useAuth();
+  const { updatePassword, session, loading, configError } = useAuth();
   const navigate = useNavigate();
   const [password, setPassword] = useState('');
   const [confirm, setConfirm] = useState('');
@@ -96,19 +96,32 @@ export function AdminResetPasswordPage() {
                 </div>
               ) : !ready && !session ? (
                 <div className="py-4">
-                  <div className="border border-[#F3E6C8] bg-[#FBF7EE] px-4 py-4 text-sm text-[#7A5A1A] leading-relaxed">
-                    <p className="font-medium text-navy-900 mb-1">Lien invalide ou expiré</p>
-                    <p>
-                      Ce lien de réinitialisation n'est pas valide ou a expiré. Veuillez demander un nouveau lien.
-                    </p>
-                  </div>
+                  {configError ? (
+                    <div className="border border-[#F0D2CE] bg-[#FBEAE8] px-4 py-4 text-sm text-[#8E332A] leading-relaxed">
+                      <p className="font-medium mb-1">Configuration requise</p>
+                      <p>{configError}</p>
+                    </div>
+                  ) : (
+                    <div className="border border-[#F3E6C8] bg-[#FBF7EE] px-4 py-4 text-sm text-[#7A5A1A] leading-relaxed">
+                      <p className="font-medium text-navy-900 mb-1">Lien invalide ou expiré</p>
+                      <p>
+                        Ce lien de réinitialisation n'est pas valide ou a expiré. Veuillez demander un nouveau lien.
+                      </p>
+                    </div>
+                  )}
                   <Link to="/admin/mot-de-passe-oublie" className="btn-primary w-full mt-6">
                     Demander un nouveau lien
                   </Link>
                 </div>
               ) : (
                 <form onSubmit={onSubmit} className="space-y-5">
-                  {error && (
+                  {configError && (
+                    <div className="border border-[#F0D2CE] bg-[#FBEAE8] px-4 py-3 text-sm text-[#8E332A] leading-relaxed">
+                      <p className="font-medium mb-1">Configuration requise</p>
+                      <p>{configError}</p>
+                    </div>
+                  )}
+                  {error && !configError && (
                     <div className="border border-[#F0D2CE] bg-[#FBEAE8] px-4 py-3 text-sm text-[#8E332A] leading-relaxed">
                       {error}
                     </div>
@@ -151,7 +164,7 @@ export function AdminResetPasswordPage() {
                       minLength={8}
                     />
                   </div>
-                  <button type="submit" className="btn-primary w-full" disabled={submitting}>
+                  <button type="submit" className="btn-primary w-full" disabled={submitting || !!configError}>
                     {submitting ? <Spinner size={16} /> : <KeyRound size={16} />}
                     {submitting ? 'Mise à jour…' : 'Mettre à jour le mot de passe'}
                   </button>
