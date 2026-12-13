@@ -6,7 +6,7 @@ import { useAuth } from '@/context/AuthContext';
 import { Spinner } from '@/components/ui/Spinner';
 
 export function AdminLoginPage() {
-  const { signIn, isAdmin, user, loading } = useAuth();
+  const { signIn, isAdmin, user, loading, configError } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const [email, setEmail] = useState('');
