@@ -47,6 +47,7 @@ import {
 import { PropertyCard } from '@/components/property/PropertyCard';
 import { pickCoverImage } from '@/components/property/PropertyCard';
 import { PropertyPhotoWatermark } from '@/components/ui/PropertyPhotoWatermark';
+import { Reveal } from '@/components/motion/reveal';
 import { PageLoader } from '@/components/ui/Spinner';
 
 export function PropertyDetailPage() {
@@ -194,7 +195,9 @@ function PropertyDetailContent({
             Retour aux biens
           </Link>
 
-          <Gallery images={images} title={p.title} />
+          <Reveal y={18} duration={0.8}>
+            <Gallery images={images} title={p.title} />
+          </Reveal>
 
           <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
             {/* Main content */}

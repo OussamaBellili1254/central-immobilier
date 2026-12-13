@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Menu, X, Phone, ArrowRight } from 'lucide-react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { cn } from '@/lib/format';
 import { useSiteSettings } from '@/hooks/useSiteSettings';
 
@@ -114,36 +115,53 @@ export function Header() {
       </div>
 
       {/* Mobile menu */}
-      <div
-        className={cn(
-          'lg:hidden overflow-hidden transition-all duration-300 ease-out border-t',
-          mobileOpen ? 'max-h-[calc(100dvh-72px)] border-sand-200' : 'max-h-0 border-transparent',
-          transparent && !mobileOpen ? 'bg-transparent' : 'bg-white'
+      <AnimatePresence initial={false}>
+        {mobileOpen && (
+          <motion.div
+            key="mobile-menu"
+            initial={{ opacity: 0, height: 0 }}
+            animate={{ opacity: 1, height: 'auto' }}
+            exit={{ opacity: 0, height: 0 }}
+            transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:hidden overflow-hidden border-t border-sand-200 bg-white"
+          >
+            <div className="container-page py-6 pb-8 overflow-y-auto max-h-[calc(100dvh-72px)]">
+              <nav className="flex flex-col" aria-label="Navigation mobile">
+                {NAV_LINKS.map((link, index) => (
+                  <motion.div
+                    key={link.to}
+                    initial={{ opacity: 0, x: -10 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ duration: 0.35, delay: 0.03 + index * 0.035, ease: [0.22, 1, 0.36, 1] }}
+                  >
+                    <MobileNavLink to={link.to} label={link.label} />
+                  </motion.div>
+                ))}
+              </nav>
+              <motion.div
+                className="mt-8 flex flex-col gap-3 border-t border-sand-200 pt-6"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.35, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <a
+                  href={`tel:${phone.replace(/\s/g, '')}`}
+                  className="inline-flex items-center gap-3 text-navy-900 font-medium py-2"
+                >
+                  <span className="flex h-10 w-10 items-center justify-center bg-sand-100 text-navy-900">
+                    <Phone size={17} />
+                  </span>
+                  {phone}
+                </a>
+                <Link to="/contact" className="btn-primary w-full mt-2">
+                  Nous contacter
+                  <ArrowRight size={16} />
+                </Link>
+              </motion.div>
+            </div>
+          </motion.div>
         )}
-      >
-        <div className="container-page py-6 pb-8 overflow-y-auto max-h-[calc(100dvh-72px)]">
-          <nav className="flex flex-col" aria-label="Navigation mobile">
-            {NAV_LINKS.map((link) => (
-              <MobileNavLink key={link.to} to={link.to} label={link.label} />
-            ))}
-          </nav>
-          <div className="mt-8 flex flex-col gap-3 border-t border-sand-200 pt-6">
-            <a
-              href={`tel:${phone.replace(/\s/g, '')}`}
-              className="inline-flex items-center gap-3 text-navy-900 font-medium py-2"
-            >
-              <span className="flex h-10 w-10 items-center justify-center bg-sand-100 text-navy-900">
-                <Phone size={17} />
-              </span>
-              {phone}
-            </a>
-            <Link to="/contact" className="btn-primary w-full mt-2">
-              Nous contacter
-              <ArrowRight size={16} />
-            </Link>
-          </div>
-        </div>
-      </div>
+      </AnimatePresence>
     </header>
   );
 }
@@ -156,7 +174,7 @@ function DesktopNavLink({ to, label, light }: { to: string; label: string; light
     <NavLink
       to={to}
       className={cn(
-        'relative py-2 text-[13px] font-medium tracking-[0.01em] transition-colors duration-200',
+        'group relative py-2 text-[13px] font-medium tracking-[0.01em] transition-colors duration-200',
         light
           ? isActive
             ? 'text-white'
@@ -169,9 +187,9 @@ function DesktopNavLink({ to, label, light }: { to: string; label: string; light
       {label}
       <span
         className={cn(
-          'absolute -bottom-0.5 left-0 h-px w-full origin-left transition-transform duration-300',
+          'absolute -bottom-0.5 left-0 h-px w-full origin-left transition-transform duration-300 ease-out',
           light ? 'bg-white' : 'bg-navy-900',
-          isActive ? 'scale-x-100' : 'scale-x-0'
+          isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
         )}
       />
     </NavLink>

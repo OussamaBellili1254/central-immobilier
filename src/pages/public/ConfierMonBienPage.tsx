@@ -3,6 +3,7 @@ import { CheckCircle2, ShieldCheck, Camera, Users, TrendingUp, FileText } from '
 import { Seo } from '@/components/seo/Seo';
 import { supabase } from '@/lib/supabase';
 import { CATEGORIES, CITIES, TRANSACTION_TYPES } from '@/lib/constants';
+import { Reveal } from '@/components/motion/reveal';
 
 export function ConfierMonBienPage() {
   return (
@@ -16,7 +17,7 @@ export function ConfierMonBienPage() {
       <section className="bg-navy-900 text-white py-14 sm:py-16 lg:py-20 relative overflow-hidden">
         <div className="absolute inset-0 opacity-[0.07]" style={{ backgroundImage: 'linear-gradient(135deg, #fff 1px, transparent 1px)', backgroundSize: '32px 32px' }} />
         <div className="container-page relative">
-          <div className="max-w-3xl">
+          <Reveal className="max-w-3xl">
             <p className="eyebrow eyebrow-light">Confier mon bien</p>
             <h1 className="mt-5 font-serif text-4xl sm:text-5xl lg:text-[3.5rem] leading-tight">
               Donnez à votre bien la visibilité qu'il mérite.
@@ -24,14 +25,14 @@ export function ConfierMonBienPage() {
             <p className="mt-5 text-white/72 text-[17px] leading-relaxed max-w-2xl">
               Vente ou location, CENTRAL IMMOBILIER vous accompagne avec une approche professionnelle, discrète et efficace pour valoriser votre propriété.
             </p>
-          </div>
+          </Reveal>
         </div>
       </section>
 
       <section className="section-pad bg-sand-50">
         <div className="container-page">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
-            <div className="lg:col-span-5">
+            <Reveal className="lg:col-span-5">
               <p className="eyebrow">Notre accompagnement</p>
               <h2 className="heading-section mt-5 text-3xl sm:text-4xl">
                 Un suivi sérieux, de l'estimation à la signature.
@@ -47,16 +48,18 @@ export function ConfierMonBienPage() {
                 <Benefit icon={FileText} title="Accompagnement jusqu'à la conclusion" description="Un suivi rigoureux à chaque étape, de la prise de contact à la finalisation." />
                 <Benefit icon={ShieldCheck} title="Confidentialité & confiance" description="Vos informations et votre projet sont traités avec discrétion et professionnalisme." />
               </div>
-            </div>
+            </Reveal>
 
             <div className="lg:col-span-7">
-              <div className="bg-white border border-sand-200 p-6 sm:p-8 lg:p-10">
-                <p className="font-serif text-2xl sm:text-3xl text-navy-900">Demande d'estimation / prise en charge</p>
-                <p className="mt-3 text-sand-600 leading-relaxed">
-                  Décrivez votre bien en quelques lignes. Nous vous recontacterons rapidement pour en discuter.
-                </p>
-                <ConfierForm />
-              </div>
+              <Reveal delay={0.1}>
+                <div className="bg-white border border-sand-200 p-6 sm:p-8 lg:p-10">
+                  <p className="font-serif text-2xl sm:text-3xl text-navy-900">Demande d'estimation / prise en charge</p>
+                  <p className="mt-3 text-sand-600 leading-relaxed">
+                    Décrivez votre bien en quelques lignes. Nous vous recontacterons rapidement pour en discuter.
+                  </p>
+                  <ConfierForm />
+                </div>
+              </Reveal>
             </div>
           </div>
         </div>

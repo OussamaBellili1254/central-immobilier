@@ -17,6 +17,7 @@ import { cn, formatDateShort, formatRelativeDate } from '@/lib/format';
 import { CATEGORY_MAP, TRANSACTION_LABEL, INQUIRY_STATUS_LABEL } from '@/lib/constants';
 import type { Inquiry } from '@/types';
 import { PageLoader } from '@/components/ui/Spinner';
+import { CountUp } from '@/components/motion/reveal';
 
 interface Stats {
   total: number;
@@ -249,7 +250,7 @@ function StatCard({
           <p className={cn('text-[11px] font-semibold tracking-[0.16em] uppercase', tone === 'navy' ? 'text-white/60' : 'text-sand-500')}>
             {label}
           </p>
-          <p className="mt-4 font-serif text-4xl leading-none">{value}</p>
+          <p className="mt-4 font-serif text-4xl leading-none"><CountUp value={value} /></p>
         </div>
         <div
           className={cn(
@@ -271,7 +272,7 @@ function MiniStat({ label, value, icon: Icon, color }: { label: string; value: n
         <Icon size={18} strokeWidth={1.5} />
       </div>
       <div>
-        <p className="text-xl font-semibold text-navy-900 leading-none">{value}</p>
+        <p className="text-xl font-semibold text-navy-900 leading-none"><CountUp value={value} /></p>
         <p className="mt-1 text-sm text-sand-600">{label}</p>
       </div>
     </div>

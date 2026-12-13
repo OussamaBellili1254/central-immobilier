@@ -14,6 +14,7 @@ import {
   PAGE_SIZE,
 } from '@/lib/constants';
 import { cn } from '@/lib/format';
+import { Reveal, Stagger, StaggerItem } from '@/components/motion/reveal';
 import type { PropertyFilters } from '@/types';
 
 const EMPTY_FILTERS: PropertyFilters = {
@@ -455,11 +456,13 @@ export function ListingsPage() {
             </div>
           ) : (
             <>
-              <div className="grid grid-cols-1 gap-7 md:grid-cols-2 xl:grid-cols-3">
+              <Stagger className="grid grid-cols-1 gap-7 md:grid-cols-2 xl:grid-cols-3" stagger={0.08}>
                 {data.map((property) => (
-                  <PropertyCard key={property.id} property={property} />
+                  <StaggerItem key={property.id} className="h-full">
+                    <PropertyCard property={property} className="h-full" />
+                  </StaggerItem>
                 ))}
-              </div>
+              </Stagger>
 
               {totalPages > 1 && (
                 <div className="mt-14 flex items-center justify-center gap-2">
