@@ -46,6 +46,7 @@ import {
 } from '@/lib/format';
 import { PropertyCard } from '@/components/property/PropertyCard';
 import { pickCoverImage } from '@/components/property/PropertyCard';
+import { PropertyPhotoWatermark } from '@/components/ui/PropertyPhotoWatermark';
 import { PageLoader } from '@/components/ui/Spinner';
 
 export function PropertyDetailPage() {
@@ -433,7 +434,7 @@ function Gallery({ images, title }: { images: { id: string; url: string }[]; tit
       <div className="relative bg-sand-100 border border-sand-200 overflow-hidden">
         <button
           type="button"
-          className="block w-full aspect-[4/3] sm:aspect-[16/9] lg:aspect-[16/8] cursor-zoom-in"
+          className="relative block w-full aspect-[4/3] sm:aspect-[16/9] lg:aspect-[16/8] cursor-zoom-in overflow-hidden"
           onClick={() => setLightbox(true)}
           aria-label="Agrandir la photo"
         >
@@ -443,6 +444,7 @@ function Gallery({ images, title }: { images: { id: string; url: string }[]; tit
             className="h-full w-full object-cover"
             decoding="async"
           />
+          <PropertyPhotoWatermark />
         </button>
 
         {images.length > 1 && (
@@ -485,6 +487,7 @@ function Gallery({ images, title }: { images: { id: string; url: string }[]; tit
               aria-current={i === safeIndex}
             >
               <img src={img.url} alt="" className="h-full w-full object-cover" loading="lazy" />
+              <PropertyPhotoWatermark size="sm" />
             </button>
           ))}
         </div>
@@ -562,11 +565,14 @@ function Lightbox({
             <ChevronLeft size={28} />
           </button>
         )}
-        <img
-          src={current.url}
-          alt={`${title} — photo ${index + 1}`}
-          className="max-h-full max-w-full object-contain"
-        />
+        <div className="relative inline-flex max-h-full max-w-full min-h-0 items-center justify-center">
+          <img
+            src={current.url}
+            alt={`${title} — photo ${index + 1}`}
+            className="max-h-full max-w-full object-contain"
+          />
+          <PropertyPhotoWatermark />
+        </div>
         {images.length > 1 && (
           <button
             type="button"
