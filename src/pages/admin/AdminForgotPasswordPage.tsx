@@ -6,7 +6,7 @@ import { useAuth } from '@/context/AuthContext';
 import { Spinner } from '@/components/ui/Spinner';
 
 export function AdminForgotPasswordPage() {
-  const { requestPasswordReset } = useAuth();
+  const { requestPasswordReset, configError } = useAuth();
   const [email, setEmail] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [sent, setSent] = useState(false);
@@ -81,7 +81,7 @@ export function AdminForgotPasswordPage() {
                       required
                     />
                   </div>
-                  <button type="submit" className="btn-primary w-full" disabled={submitting}>
+                  <button type="submit" className="btn-primary w-full" disabled={submitting || !!configError}>
                     {submitting ? <Spinner size={16} /> : <Mail size={16} />}
                     {submitting ? 'Envoi…' : 'Envoyer le lien'}
                   </button>

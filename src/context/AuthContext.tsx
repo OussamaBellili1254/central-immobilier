@@ -178,6 +178,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const updatePassword = useCallback(async (password: string) => {
+    if (!supabaseConfigured) {
+      return { error: supabaseConfigError || "La connexion à Supabase n'est pas configurée." };
+    }
     const { error } = await supabase.auth.updateUser({ password });
     if (error) return { error: mapAuthError(error.message) };
     return { error: null };
