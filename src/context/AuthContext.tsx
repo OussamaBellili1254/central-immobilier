@@ -8,7 +8,7 @@ import {
   useState,
 } from 'react';
 import type { Session, User } from '@supabase/supabase-js';
-import { supabase, supabaseConfigured } from '@/lib/supabase';
+import { supabase, supabaseConfigured, supabaseConfigError } from '@/lib/supabase';
 import type { Profile } from '@/types';
 
 interface AuthContextValue {
@@ -18,6 +18,7 @@ interface AuthContextValue {
   isAdmin: boolean;
   loading: boolean;
   authError: string | null;
+  configError: string | null;
   signIn: (email: string, password: string) => Promise<{ error: string | null }>;
   signOut: () => Promise<void>;
   requestPasswordReset: (email: string) => Promise<{ error: string | null }>;
@@ -167,6 +168,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const requestPasswordReset = useCallback(async (email: string) => {
+    if (!supabaseConfigured) {
+      return { error: supabaseConfigError || "La connexion à Supabase n'est pas configurée." };
+    }
     const redirectTo = `${window.location.origin}/admin/reset-password`;
     const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), { redirectTo });
     if (error) return { error: mapAuthError(error.message) };
@@ -187,6 +191,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       isAdmin: profile?.role === 'admin',
       loading,
       authError,
+      configError: supabaseConfigError,
       signIn,
       signOut,
       requestPasswordReset,
