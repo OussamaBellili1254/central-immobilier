@@ -7,10 +7,10 @@ export const DEFAULT_SETTINGS: Omit<SiteSettings, 'id' | 'updated_at'> & { id: s
   id: '',
   key: 'main',
   agency_name: BRAND.name,
-  phone: '+216 00 000 000',
+  phone: '+216 20 320 948',
   phone_secondary: null,
   email: BRAND.email,
-  whatsapp: '+21600000000',
+  whatsapp: '+216 20 320 948',
   address: 'Tunis',
   city: 'Tunisie',
   description:
