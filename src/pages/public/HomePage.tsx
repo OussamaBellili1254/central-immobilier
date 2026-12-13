@@ -144,8 +144,17 @@ function Hero({ settings }: { settings: { hero_title: string; hero_subtitle: str
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const [navKey, setNavKey] = useState(0);
+  const [reducedMotion, setReducedMotion] = useState(false);
   const timerRef = useRef<number | null>(null);
   const touchStartX = useRef<number | null>(null);
+
+  useEffect(() => {
+    const media = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const update = () => setReducedMotion(media.matches);
+    update();
+    media.addEventListener('change', update);
+    return () => media.removeEventListener('change', update);
+  }, []);
 
   const slideCount = HERO_SLIDES.length;
 
@@ -158,14 +167,16 @@ function Hero({ settings }: { settings: { hero_title: string; hero_subtitle: str
   const prev = useCallback(() => goTo(currentSlide - 1), [currentSlide, goTo]);
 
   useEffect(() => {
-    if (isPaused) return;
+    if (isPaused || reducedMotion) return;
     timerRef.current = window.setInterval(() => {
-      setCurrentSlide((i) => (i + 1) % slideCount);
-    }, 5500);
+      if (document.visibilityState === 'visible') {
+        setCurrentSlide((i) => (i + 1) % slideCount);
+      }
+    }, 5000);
     return () => {
       if (timerRef.current) window.clearInterval(timerRef.current);
     };
-  }, [isPaused, slideCount, navKey]);
+  }, [isPaused, reducedMotion, slideCount, navKey]);
 
   // Preload next slide image
   useEffect(() => {
@@ -213,7 +224,8 @@ function Hero({ settings }: { settings: { hero_title: string; hero_subtitle: str
           <div
             key={slide.src}
             className={cn(
-              'absolute inset-0 transition-opacity duration-[1200ms] ease-in-out',
+              'absolute inset-0',
+              reducedMotion ? 'transition-none' : 'transition-opacity duration-[1200ms] ease-in-out',
               index === currentSlide ? 'opacity-100' : 'opacity-0'
             )}
             aria-hidden={index !== currentSlide}
@@ -222,8 +234,9 @@ function Hero({ settings }: { settings: { hero_title: string; hero_subtitle: str
               src={slide.src}
               alt={slide.alt}
               className={cn(
-                'h-full w-full object-cover transition-transform duration-[7000ms] ease-out',
-                index === currentSlide ? 'scale-[1.06]' : 'scale-[1.01]'
+                'h-full w-full object-cover',
+                reducedMotion ? 'transition-none' : 'transition-transform duration-[7000ms] ease-out',
+                !reducedMotion && index === currentSlide ? 'scale-[1.06]' : 'scale-100'
               )}
               style={{ objectPosition: slide.position }}
               fetchPriority={index === 0 ? 'high' : 'auto'}

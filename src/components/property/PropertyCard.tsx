@@ -3,6 +3,7 @@ import { MapPin, BedDouble, Bath, Maximize, ArrowUpRight } from 'lucide-react';
 import type { Property } from '@/types';
 import { formatPrice, formatSurface, propertyLocation, cn } from '@/lib/format';
 import { CATEGORY_MAP, TRANSACTION_LABEL, AVAILABILITY_LABEL } from '@/lib/constants';
+import { PropertyPhotoWatermark } from '@/components/ui/PropertyPhotoWatermark';
 
 interface PropertyCardProps {
   property: Property;
@@ -26,14 +27,17 @@ export function PropertyCard({ property, className }: PropertyCardProps) {
     >
       <div className="relative aspect-[4/3] overflow-hidden bg-sand-100">
         {cover ? (
-          <img
-            src={cover}
-            alt={p.title}
-            loading="lazy"
-            decoding="async"
-            className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-          />
+          <>
+            <img
+              src={cover}
+              alt={p.title}
+              loading="lazy"
+              decoding="async"
+              className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            />
+            <PropertyPhotoWatermark />
+          </>
         ) : (
           <div className="absolute inset-0 flex items-center justify-center bg-sand-100">
             <div className="text-center text-sand-400">
