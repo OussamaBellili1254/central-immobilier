@@ -55,7 +55,7 @@ export function Header() {
       )}
     >
       <div className="container-page">
-        <div className="flex h-[72px] items-center justify-between gap-6 lg:h-[84px]">
+        <div className="flex h-[64px] items-center justify-between gap-4 sm:h-[72px] lg:h-[84px]">
           {/* Logo */}
           <Link to="/" className="relative z-10 flex items-center gap-3 flex-shrink-0" aria-label="CENTRAL IMMOBILIER - Accueil">
             <BrandMark light={transparent} />
@@ -125,7 +125,7 @@ export function Header() {
             transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
             className="lg:hidden overflow-hidden border-t border-sand-200 bg-white"
           >
-            <div className="container-page py-6 pb-8 overflow-y-auto max-h-[calc(100dvh-72px)]">
+            <div className="container-page py-5 pb-8 overflow-y-auto max-h-[calc(100dvh-64px)] sm:max-h-[calc(100dvh-72px)]">
               <nav className="flex flex-col" aria-label="Navigation mobile">
                 {NAV_LINKS.map((link, index) => (
                   <motion.div
@@ -236,7 +236,7 @@ function BrandMark({ light }: { light: boolean }) {
     <img
       src="/central-immobilier-logo.png"
       alt="CENTRAL IMMOBILIER"
-      className="h-12 sm:h-[52px] lg:h-[60px] w-auto select-none transition-[filter,opacity] duration-300"
+      className="h-10 sm:h-[52px] lg:h-[60px] w-auto select-none transition-[filter,opacity] duration-300"
       style={{
         filter: light
           ? 'drop-shadow(0 1px 10px rgba(0,0,0,0.18))'

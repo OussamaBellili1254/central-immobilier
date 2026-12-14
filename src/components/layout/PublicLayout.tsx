@@ -12,7 +12,7 @@ export function PublicLayout() {
   return (
     <div className="min-h-screen flex flex-col bg-sand-50">
       <Header />
-      <main className={cn('flex-1', !isHome && 'pt-[72px] lg:pt-[84px]')}>
+      <main className={cn('flex-1', !isHome && 'pt-[64px] sm:pt-[72px] lg:pt-[84px]')}>
         {reduceMotion ? (
           <Outlet />
         ) : (
