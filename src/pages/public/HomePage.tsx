@@ -17,6 +17,7 @@ import {
   Phone,
 } from 'lucide-react';
 import { Seo } from '@/components/seo/Seo';
+import { buildBreadcrumbSchema, buildOrganizationSchema, buildWebPageSchema, buildWebsiteSchema } from '@/lib/seo';
 import { useSiteSettings } from '@/hooks/useSiteSettings';
 import { supabase, supabaseConfigured } from '@/lib/supabase';
 import type { Property } from '@/types';
@@ -118,12 +119,27 @@ export function HomePage() {
     };
   }, []);
 
+  const seoDescription =
+    "CENTRAL IMMOBILIER, agence immobilière en Tunisie. Découvrez des appartements, villas, bureaux, locaux et terrains à vendre ou à louer à Tunis et partout en Tunisie.";
+
   return (
     <>
       <Seo
-        title="Agence immobilière en Tunisie"
-        description="CENTRAL IMMOBILIER — Découvrez une sélection de biens immobiliers en vente et en location en Tunisie. Appartements, villas, terrains, bureaux et locaux."
+        title="Agence immobilière en Tunisie — Vente et location à Tunis"
+        description={seoDescription}
         canonical="/"
+        keywords="agence immobilière Tunisie, agence immobilière Tunis, immobilier Tunis, appartement à vendre Tunis, appartement à louer Tunis, villa à vendre Tunisie, terrain à vendre Tunisie"
+        structuredData={[
+          buildOrganizationSchema(settings),
+          buildWebsiteSchema(),
+          buildWebPageSchema({
+            name: 'Agence immobilière en Tunisie — CENTRAL IMMOBILIER',
+            description: seoDescription,
+            path: '/',
+            type: 'WebPage',
+          }),
+          buildBreadcrumbSchema([{ name: 'Accueil', path: '/' }]),
+        ]}
       />
 
       <Hero settings={settings} />
@@ -132,6 +148,7 @@ export function HomePage() {
       <CategoriesSection />
       <WhyChooseUsSection />
       <LatestSection properties={latest} loading={loading} />
+      <ZonesSection />
       <AboutTeaser />
       <ContactCta />
     </>
@@ -766,6 +783,93 @@ function AboutTeaser() {
               </Link>
               <Link to="/confier-mon-bien" className="btn-outline">
                 Confier mon bien
+              </Link>
+            </div>
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ZonesSection() {
+  const zones = [
+    { label: 'Tunis', to: '/biens?city=Tunis' },
+    { label: 'La Marsa', to: '/biens?city=La+Marsa' },
+    { label: 'Carthage', to: '/biens?city=Carthage' },
+    { label: 'Sidi Bou Saïd', to: '/biens?city=Sidi+Bou+Sa%C3%AFd' },
+    { label: 'Les Berges du Lac', to: '/biens?city=Les+Berges+du+Lac' },
+    { label: 'Ariana', to: '/biens?city=Ariana' },
+    { label: 'La Soukra', to: '/biens?city=Soukra' },
+    { label: 'El Menzah', to: '/biens?city=Menzah' },
+    { label: 'Ennasr', to: '/biens?city=Ennasr' },
+    { label: 'Gammarth', to: '/biens?city=Gammarth' },
+    { label: 'Hammamet', to: '/biens?city=Hammamet' },
+    { label: 'Sousse', to: '/biens?city=Sousse' },
+  ];
+
+  const intents = [
+    { label: 'Appartement à vendre à Tunis', to: '/biens?transaction=vente&category=appartement&city=Tunis' },
+    { label: 'Appartement à louer à Tunis', to: '/biens?transaction=location&category=appartement&city=Tunis' },
+    { label: 'Villa à vendre en Tunisie', to: '/biens?transaction=vente&category=villa' },
+    { label: 'Villa à louer à Tunis', to: '/biens?transaction=location&category=villa&city=Tunis' },
+    { label: 'Bureau à louer à Tunis', to: '/biens?transaction=location&category=bureau&city=Tunis' },
+    { label: 'Local commercial à louer', to: '/biens?transaction=location&category=local_commercial' },
+    { label: 'Terrain à vendre en Tunisie', to: '/biens?transaction=vente&category=terrain_constructible' },
+  ];
+
+  return (
+    <section className="section-pad bg-white border-t border-sand-200">
+      <div className="container-page">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-10">
+          <Reveal className="lg:col-span-5">
+            <p className="eyebrow">Immobilier en Tunisie</p>
+            <h2 className="heading-section mt-5 text-3xl sm:text-4xl lg:text-[2.75rem]">
+              Présents sur les secteurs les plus recherchés.
+            </h2>
+            <p className="mt-5 text-[17px] leading-relaxed text-sand-600 max-w-xl">
+              CENTRAL IMMOBILIER accompagne vos projets d'achat, de vente et de location à Tunis et dans les principales villes de Tunisie. Notre équipe vous oriente avec une connaissance concrète du marché local.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-2">
+              {zones.map((zone) => (
+                <Link
+                  key={zone.label}
+                  to={zone.to}
+                  className="inline-flex items-center px-4 py-2 border border-sand-200 bg-sand-50 text-[13px] text-navy-900 hover:border-navy-900 hover:bg-white transition-colors"
+                >
+                  {zone.label}
+                </Link>
+              ))}
+            </div>
+          </Reveal>
+
+          <Reveal className="lg:col-span-7" delay={0.1}>
+            <div className="bg-sand-50 border border-sand-200 p-7 sm:p-8 lg:p-10 h-full">
+              <p className="text-[11px] font-semibold tracking-[0.18em] uppercase text-sand-500">
+                Recherches fréquentes
+              </p>
+              <h3 className="mt-4 font-serif text-2xl sm:text-3xl text-navy-900 leading-snug">
+                Trouvez le bien qui correspond à votre projet
+              </h3>
+              <ul className="mt-7 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3">
+                {intents.map((item) => (
+                  <li key={item.label}>
+                    <Link
+                      to={item.to}
+                      className="group inline-flex items-start gap-2 text-[15px] text-sand-700 hover:text-navy-900 transition-colors"
+                    >
+                      <ArrowRight size={15} className="mt-1 flex-shrink-0 text-gold-500 transition-transform duration-200 group-hover:translate-x-0.5" />
+                      <span>{item.label}</span>
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-8 text-sm text-sand-500 leading-relaxed">
+                Vous recherchez un bien dans un autre secteur ? Consultez notre catalogue complet ou contactez notre équipe pour une recherche personnalisée.
+              </p>
+              <Link to="/biens" className="btn-outline mt-6">
+                Voir tous les biens
+                <ArrowRight size={15} />
               </Link>
             </div>
           </Reveal>

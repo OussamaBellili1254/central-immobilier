@@ -34,7 +34,7 @@ export function PropertyCard({ property, className }: PropertyCardProps) {
             <ProtectedImage
               src={cover}
               fallbackSrc={coverOriginal || undefined}
-              alt={p.title}
+              alt={`${p.title} — ${categoryLabel} ${TRANSACTION_LABEL[p.transaction_type].toLowerCase()} à ${propertyLocation(p.city, p.neighborhood)}`}
               loading="lazy"
               decoding="async"
               className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"

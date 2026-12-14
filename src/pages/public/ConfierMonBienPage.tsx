@@ -1,17 +1,35 @@
 import { useState } from 'react';
 import { CheckCircle2, ShieldCheck, Camera, Users, TrendingUp, FileText } from 'lucide-react';
 import { Seo } from '@/components/seo/Seo';
+import { buildBreadcrumbSchema, buildOrganizationSchema, buildWebPageSchema } from '@/lib/seo';
+import { useSiteSettings } from '@/hooks/useSiteSettings';
 import { supabase } from '@/lib/supabase';
 import { CATEGORIES, CITIES, TRANSACTION_TYPES } from '@/lib/constants';
 import { Reveal } from '@/components/motion/reveal';
 
 export function ConfierMonBienPage() {
+  const { settings } = useSiteSettings();
+  const description =
+    "Confiez la vente ou la location de votre bien à CENTRAL IMMOBILIER. Estimation, mise en valeur et accompagnement professionnel pour vendre ou louer en Tunisie.";
   return (
     <>
       <Seo
-        title="Confier mon bien"
-        description="Confiez la vente ou la location de votre bien à CENTRAL IMMOBILIER. Estimation, mise en valeur et accompagnement professionnel en Tunisie."
+        title="Confier mon bien — Vente et location en Tunisie"
+        description={description}
         canonical="/confier-mon-bien"
+        structuredData={[
+          buildOrganizationSchema(settings),
+          buildWebPageSchema({
+            name: 'Confier mon bien à CENTRAL IMMOBILIER',
+            description,
+            path: '/confier-mon-bien',
+            type: 'WebPage',
+          }),
+          buildBreadcrumbSchema([
+            { name: 'Accueil', path: '/' },
+            { name: 'Confier mon bien', path: '/confier-mon-bien' },
+          ]),
+        ]}
       />
 
       <section className="bg-navy-900 text-white py-14 sm:py-16 lg:py-20 relative overflow-hidden">

@@ -1,15 +1,34 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight, ShieldCheck, Handshake, MapPin, Eye } from 'lucide-react';
 import { Seo } from '@/components/seo/Seo';
+import { buildBreadcrumbSchema, buildOrganizationSchema, buildWebPageSchema } from '@/lib/seo';
+import { useSiteSettings } from '@/hooks/useSiteSettings';
 import { Reveal, Stagger, StaggerItem } from '@/components/motion/reveal';
 
 export function AboutPage() {
+  const { settings } = useSiteSettings();
+  const description =
+    "Découvrez CENTRAL IMMOBILIER, agence immobilière en Tunisie. Une équipe engagée pour accompagner vos projets de vente, d'achat et de location avec confiance, rigueur et expertise du marché local.";
+
   return (
     <>
       <Seo
-        title="À propos"
-        description="Découvrez CENTRAL IMMOBILIER, agence immobilière en Tunisie. Une approche fondée sur la confiance, la rigueur et la connaissance du marché local."
+        title="À propos — Agence immobilière en Tunisie"
+        description={description}
         canonical="/a-propos"
+        structuredData={[
+          buildOrganizationSchema(settings),
+          buildWebPageSchema({
+            name: 'À propos de CENTRAL IMMOBILIER',
+            description,
+            path: '/a-propos',
+            type: 'AboutPage',
+          }),
+          buildBreadcrumbSchema([
+            { name: 'Accueil', path: '/' },
+            { name: 'À propos', path: '/a-propos' },
+          ]),
+        ]}
       />
 
       <section className="bg-navy-900 text-white py-14 sm:py-16 lg:py-20 relative overflow-hidden">
