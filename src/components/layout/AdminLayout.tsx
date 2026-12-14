@@ -13,6 +13,7 @@ import {
   ChevronRight,
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
+import { Seo } from '@/components/seo/Seo';
 import { cn } from '@/lib/format';
 
 const NAV_ITEMS = [
@@ -37,6 +38,7 @@ export function AdminLayout() {
 
   return (
     <div className="min-h-screen bg-[#F6F5F2] text-navy-900">
+      <Seo title="Administration" description="Espace d'administration CENTRAL IMMOBILIER." noindex />
       {/* Desktop sidebar */}
       <aside className="hidden lg:fixed lg:inset-y-0 lg:left-0 lg:z-40 lg:flex lg:w-[280px] lg:flex-col bg-navy-950 text-white">
         <div className="px-7 py-7 border-b border-white/10">

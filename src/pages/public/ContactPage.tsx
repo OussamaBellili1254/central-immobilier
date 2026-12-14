@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Phone, Mail, MapPin, MessageCircle, Clock, ArrowRight, CheckCircle2 } from 'lucide-react';
 import { Seo } from '@/components/seo/Seo';
+import { buildBreadcrumbSchema, buildOrganizationSchema, buildWebPageSchema } from '@/lib/seo';
 import { useSiteSettings } from '@/hooks/useSiteSettings';
 import { supabase } from '@/lib/supabase';
 import { getWhatsAppLink, getTelLink, getMailtoLink } from '@/lib/format';
@@ -8,12 +9,27 @@ import { Reveal } from '@/components/motion/reveal';
 
 export function ContactPage() {
   const { settings } = useSiteSettings();
+  const description =
+    "Contactez CENTRAL IMMOBILIER pour votre projet immobilier en Tunisie. Achat, vente ou location : notre équipe vous répond par téléphone, WhatsApp ou formulaire de contact.";
   return (
     <>
       <Seo
-        title="Contact"
-        description="Contactez CENTRAL IMMOBILIER pour votre projet immobilier en Tunisie. Notre équipe est à votre écoute pour l'achat, la vente ou la location."
+        title="Contact — Agence immobilière en Tunisie"
+        description={description}
         canonical="/contact"
+        structuredData={[
+          buildOrganizationSchema(settings),
+          buildWebPageSchema({
+            name: 'Contacter CENTRAL IMMOBILIER',
+            description,
+            path: '/contact',
+            type: 'ContactPage',
+          }),
+          buildBreadcrumbSchema([
+            { name: 'Accueil', path: '/' },
+            { name: 'Contact', path: '/contact' },
+          ]),
+        ]}
       />
 
       <section className="bg-navy-900 text-white py-14 sm:py-16 lg:py-20 relative overflow-hidden">

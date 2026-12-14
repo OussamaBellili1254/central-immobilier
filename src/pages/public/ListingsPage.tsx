@@ -2,6 +2,8 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { Search, SlidersHorizontal, X, ChevronLeft, ChevronRight, Home } from 'lucide-react';
 import { Seo } from '@/components/seo/Seo';
+import { buildBreadcrumbSchema, buildOrganizationSchema, buildWebPageSchema } from '@/lib/seo';
+import { useSiteSettings } from '@/hooks/useSiteSettings';
 import { PropertyCard, PropertyCardSkeleton } from '@/components/property/PropertyCard';
 import { usePublicProperties } from '@/hooks/useProperties';
 import {
@@ -94,6 +96,7 @@ function countActiveFilters(f: PropertyFilters): number {
 }
 
 export function ListingsPage() {
+  const { settings } = useSiteSettings();
   const [searchParams, setSearchParams] = useSearchParams();
   const appliedFilters = useMemo(() => parseFiltersFromParams(searchParams), [searchParams]);
   const [draft, setDraft] = useState<PropertyFilters>(appliedFilters);
@@ -153,13 +156,28 @@ export function ListingsPage() {
 
   const pageTitle = getPageTitle(appliedFilters);
   const pageDescription = getPageDescription(appliedFilters);
+  const seoTitle = getSeoTitle(appliedFilters);
+  const seoDescription = getSeoDescription(appliedFilters);
 
   return (
     <>
       <Seo
-        title={pageTitle}
-        description="Découvrez nos biens immobiliers en vente et en location en Tunisie. Filtrez par type, ville, prix et surface pour trouver le bien idéal."
+        title={seoTitle}
+        description={seoDescription}
         canonical="/biens"
+        structuredData={[
+          buildOrganizationSchema(settings),
+          buildWebPageSchema({
+            name: seoTitle,
+            description: seoDescription,
+            path: '/biens',
+            type: 'CollectionPage',
+          }),
+          buildBreadcrumbSchema([
+            { name: 'Accueil', path: '/' },
+            { name: 'Nos biens', path: '/biens' },
+          ]),
+        ]}
       />
 
       {/* Header */}
@@ -672,6 +690,40 @@ function getPageDescription(filters: PropertyFilters): string {
     return "Découvrez nos biens disponibles à la location en Tunisie, pour particuliers et professionnels.";
   }
   return "Explorez notre catalogue de biens immobiliers en Tunisie. Utilisez les filtres pour affiner votre recherche.";
+}
+
+function getSeoTitle(filters: PropertyFilters): string {
+  const cat = filters.category ? CATEGORIES.find((c) => c.value === filters.category) : null;
+  const city = filters.city || '';
+  const categoryLabel = cat ? cat.label : '';
+
+  if (filters.transaction === 'vente' && cat && city) return `${categoryLabel} à vendre à ${city}`;
+  if (filters.transaction === 'location' && cat && city) return `${categoryLabel} à louer à ${city}`;
+  if (filters.transaction === 'vente' && cat) return `${categoryLabel} à vendre en Tunisie`;
+  if (filters.transaction === 'location' && cat) return `${categoryLabel} à louer en Tunisie`;
+  if (filters.transaction === 'vente' && city) return `Biens immobiliers à vendre à ${city}`;
+  if (filters.transaction === 'location' && city) return `Biens immobiliers à louer à ${city}`;
+  if (filters.transaction === 'vente') return 'Biens immobiliers à vendre en Tunisie';
+  if (filters.transaction === 'location') return 'Biens immobiliers à louer en Tunisie';
+  if (cat && city) return `${categoryLabel} à ${city} — Immobilier en Tunisie`;
+  if (cat) return `${categoryLabel} en Tunisie — Vente et location`;
+  if (city) return `Immobilier à ${city} — Vente et location`;
+  return 'Biens immobiliers en Tunisie — Vente et location';
+}
+
+function getSeoDescription(filters: PropertyFilters): string {
+  const cat = filters.category ? CATEGORIES.find((c) => c.value === filters.category) : null;
+  const city = filters.city || '';
+  const categoryLabel = cat ? cat.label.toLowerCase() : 'biens immobiliers';
+  const location = city ? `à ${city}` : 'en Tunisie';
+
+  if (filters.transaction === 'vente') {
+    return `Découvrez nos ${categoryLabel} à vendre ${location}. CENTRAL IMMOBILIER vous accompagne pour acheter le bien qui correspond à votre projet.`;
+  }
+  if (filters.transaction === 'location') {
+    return `Découvrez nos ${categoryLabel} à louer ${location}. CENTRAL IMMOBILIER vous accompagne pour trouver la location idéale en Tunisie.`;
+  }
+  return `Découvrez nos ${categoryLabel} ${location}. Achat, vente et location avec CENTRAL IMMOBILIER, agence immobilière en Tunisie.`;
 }
 
 function buildPagination(current: number, total: number): Array<number | '…'> {

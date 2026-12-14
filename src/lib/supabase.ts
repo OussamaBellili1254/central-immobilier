@@ -78,5 +78,6 @@ export function getProtectedImageUrl(storagePathOrUrl: string, variant: ImageVar
   const transformed = original.replace(marker, '/storage/v1/render/image/public/');
   const { width, quality } = IMAGE_VARIANTS[variant];
   const sep = transformed.includes('?') ? '&' : '?';
-  return `${transformed}${sep}width=${width}&quality=${quality}&resize=contain`;
+  // Request WebP for smaller payloads; ProtectedImage falls back to original on error.
+  return `${transformed}${sep}width=${width}&quality=${quality}&resize=contain&format=webp`;
 }

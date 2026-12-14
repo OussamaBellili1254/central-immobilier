@@ -26,6 +26,7 @@ import {
   ArrowLeft,
 } from 'lucide-react';
 import { Seo } from '@/components/seo/Seo';
+import { buildBreadcrumbSchema, buildPropertySchema } from '@/lib/seo';
 import { supabase, supabaseConfigured } from '@/lib/supabase';
 import { useSiteSettings } from '@/hooks/useSiteSettings';
 import type { Property } from '@/types';
@@ -163,14 +164,35 @@ function PropertyDetailContent({
 
   const whatsappMessage = `Bonjour CENTRAL IMMOBILIER, je suis intéressé(e) par le bien "${p.title}" (${location}) à ${formatPrice(p.price, p.transaction_type)}. Pouvez-vous me donner plus d'informations ?`;
 
+  const seoTitle = `${p.title} — ${categoryLabel} ${TRANSACTION_LABEL[p.transaction_type].toLowerCase()} à ${location}`;
+  const seoDescriptionParts = [
+    `${categoryLabel} ${TRANSACTION_LABEL[p.transaction_type].toLowerCase()} à ${location}`,
+    formatPrice(p.price, p.transaction_type),
+    p.surface_m2 ? formatSurface(p.surface_m2) : null,
+    p.bedrooms != null ? `${p.bedrooms} chambre${p.bedrooms > 1 ? 's' : ''}` : null,
+  ].filter(Boolean);
+  const seoDescriptionBase = seoDescriptionParts.join(' · ');
+  const seoDescription = p.description
+    ? `${seoDescriptionBase}. ${p.description.slice(0, 120).trim()}${p.description.length > 120 ? '…' : ''}`
+    : `${seoDescriptionBase}. Découvrez ce bien immobilier proposé par CENTRAL IMMOBILIER en Tunisie.`;
+
   return (
     <>
       <Seo
-        title={p.title}
-        description={`${categoryLabel} ${TRANSACTION_LABEL[p.transaction_type].toLowerCase()} à ${location}. ${formatPrice(p.price, p.transaction_type)}${p.surface_m2 ? ` · ${formatSurface(p.surface_m2)}` : ''}. ${p.description ? p.description.slice(0, 140) : 'Découvrez ce bien proposé par CENTRAL IMMOBILIER.'}`}
+        title={seoTitle}
+        description={seoDescription}
         canonical={`/biens/${p.slug}`}
         image={coverUrl}
         type="article"
+        structuredData={[
+          buildPropertySchema(p, coverUrl),
+          buildBreadcrumbSchema([
+            { name: 'Accueil', path: '/' },
+            { name: 'Nos biens', path: '/biens' },
+            { name: CATEGORY_MAP[p.category]?.label || p.category, path: `/biens?category=${p.category}` },
+            { name: p.title, path: `/biens/${p.slug}` },
+          ]),
+        ]}
       />
 
       {/* Breadcrumb */}
@@ -779,6 +801,7 @@ function InquiryForm({ propertyId, propertyTitle }: { propertyId: string; proper
 function PropertyNotFound() {
   return (
     <div className="min-h-[60vh] flex items-center justify-center bg-sand-50 px-6 py-20">
+      <Seo title="Bien introuvable" description="Ce bien immobilier n'est plus disponible ou n'existe pas." noindex />
       <div className="max-w-lg text-center">
         <p className="text-[11px] font-semibold tracking-[0.22em] uppercase text-sand-500 mb-4">Bien introuvable</p>
         <h1 className="font-serif text-4xl sm:text-5xl text-navy-900">Ce bien n'est plus disponible</h1>
