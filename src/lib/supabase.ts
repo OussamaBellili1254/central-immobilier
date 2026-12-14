@@ -46,9 +46,37 @@ export const supabase = createClient(
 
 export const PROPERTY_IMAGES_BUCKET = 'property-images';
 
+export type ImageVariant = 'thumb' | 'card' | 'gallery' | 'full';
+
+const IMAGE_VARIANTS: Record<ImageVariant, { width: number; quality: number }> = {
+  thumb: { width: 480, quality: 72 },
+  card: { width: 960, quality: 75 },
+  gallery: { width: 1600, quality: 78 },
+  full: { width: 1920, quality: 82 },
+};
+
+/** Original/public object URL (no transform). Use for admin/storage management. */
 export function getPublicImageUrl(storagePath: string): string {
   if (!storagePath) return '';
   if (storagePath.startsWith('http://') || storagePath.startsWith('https://')) return storagePath;
   const { data } = supabase.storage.from(PROPERTY_IMAGES_BUCKET).getPublicUrl(storagePath);
   return data.publicUrl;
+}
+
+/**
+ * Optimized derivative URL for public display (Supabase image transform).
+ * Avoids embedding the original high-resolution object URL in public pages.
+ * Falls back to the original public URL when the URL is not a Supabase storage
+ * object URL. Callers should also use <ProtectedImage> which falls back if the
+ * transform endpoint is unavailable.
+ */
+export function getProtectedImageUrl(storagePathOrUrl: string, variant: ImageVariant = 'gallery'): string {
+  const original = getPublicImageUrl(storagePathOrUrl);
+  if (!original) return '';
+  const marker = '/storage/v1/object/public/';
+  if (!original.includes(marker)) return original;
+  const transformed = original.replace(marker, '/storage/v1/render/image/public/');
+  const { width, quality } = IMAGE_VARIANTS[variant];
+  const sep = transformed.includes('?') ? '&' : '?';
+  return `${transformed}${sep}width=${width}&quality=${quality}&resize=contain`;
 }

@@ -47,6 +47,8 @@ import {
 import { PropertyCard } from '@/components/property/PropertyCard';
 import { pickCoverImage } from '@/components/property/PropertyCard';
 import { PropertyPhotoWatermark } from '@/components/ui/PropertyPhotoWatermark';
+import { ProtectedImage } from '@/components/ui/ProtectedImage';
+import { getProtectedImageUrl } from '@/lib/supabase';
 import { Reveal } from '@/components/motion/reveal';
 import { PageLoader } from '@/components/ui/Spinner';
 
@@ -145,13 +147,19 @@ function PropertyDetailContent({
       if (!a.is_cover && b.is_cover) return 1;
       return (a.sort_order ?? 0) - (b.sort_order ?? 0);
     });
-    return list;
+    return list.map((img) => ({
+      id: img.id,
+      url: getProtectedImageUrl(img.url, 'gallery'),
+      originalUrl: img.url,
+      thumbUrl: getProtectedImageUrl(img.url, 'thumb'),
+      fullUrl: getProtectedImageUrl(img.url, 'full'),
+    }));
   }, [p.property_images]);
 
   const categoryLabel = CATEGORY_MAP[p.category]?.singular || p.category;
   const location = propertyLocation(p.city, p.neighborhood);
   const isAvailable = p.availability_status === 'available';
-  const coverUrl = images[0]?.url || pickCoverImage(p) || undefined;
+  const coverUrl = images[0]?.url || (pickCoverImage(p) ? getProtectedImageUrl(pickCoverImage(p) as string, 'gallery') : undefined);
 
   const whatsappMessage = `Bonjour CENTRAL IMMOBILIER, je suis intéressé(e) par le bien "${p.title}" (${location}) à ${formatPrice(p.price, p.transaction_type)}. Pouvez-vous me donner plus d'informations ?`;
 
@@ -403,7 +411,9 @@ function PropertyDetailContent({
   );
 }
 
-function Gallery({ images, title }: { images: { id: string; url: string }[]; title: string }) {
+type GalleryImage = { id: string; url: string; originalUrl: string; thumbUrl: string; fullUrl: string };
+
+function Gallery({ images, title }: { images: GalleryImage[]; title: string }) {
   const [index, setIndex] = useState(0);
   const [lightbox, setLightbox] = useState(false);
 
@@ -434,15 +444,16 @@ function Gallery({ images, title }: { images: { id: string; url: string }[]; tit
 
   return (
     <div>
-      <div className="relative bg-sand-100 border border-sand-200 overflow-hidden">
+      <div className="relative bg-sand-100 border border-sand-200 overflow-hidden select-none protected-photo" onContextMenu={(e) => e.preventDefault()}>
         <button
           type="button"
           className="relative block w-full aspect-[4/3] sm:aspect-[16/9] lg:aspect-[16/8] cursor-zoom-in overflow-hidden"
           onClick={() => setLightbox(true)}
           aria-label="Agrandir la photo"
         >
-          <img
+          <ProtectedImage
             src={current.url}
+            fallbackSrc={current.originalUrl}
             alt={`${title} — photo ${safeIndex + 1}`}
             className="h-full w-full object-cover"
             decoding="async"
@@ -483,13 +494,14 @@ function Gallery({ images, title }: { images: { id: string; url: string }[]; tit
               type="button"
               onClick={() => setIndex(i)}
               className={cn(
-                'relative aspect-[4/3] overflow-hidden border transition-all',
+                'relative aspect-[4/3] overflow-hidden border transition-all select-none protected-photo',
                 i === safeIndex ? 'border-navy-900 ring-1 ring-navy-900' : 'border-transparent opacity-65 hover:opacity-100'
               )}
               aria-label={`Voir la photo ${i + 1}`}
               aria-current={i === safeIndex}
+              onContextMenu={(e) => e.preventDefault()}
             >
-              <img src={img.url} alt="" className="h-full w-full object-cover" loading="lazy" />
+              <ProtectedImage src={img.thumbUrl} fallbackSrc={img.originalUrl} alt="" className="h-full w-full object-cover" loading="lazy" />
               <PropertyPhotoWatermark size="sm" />
             </button>
           ))}
@@ -518,7 +530,7 @@ function Lightbox({
   onPrev,
   onNext,
 }: {
-  images: { id: string; url: string }[];
+  images: GalleryImage[];
   index: number;
   title: string;
   onClose: () => void;
@@ -543,7 +555,7 @@ function Lightbox({
   const current = images[index];
 
   return (
-    <div className="fixed inset-0 z-[100] bg-navy-950/95 flex flex-col">
+    <div className="fixed inset-0 z-[100] bg-navy-950/95 flex flex-col select-none protected-photo" onContextMenu={(e) => e.preventDefault()}>
       <div className="flex items-center justify-between gap-4 px-4 sm:px-6 py-4 text-white">
         <p className="text-sm text-white/70 truncate">
           {title} <span className="text-white/40 mx-2">·</span> {index + 1} / {images.length}
@@ -568,9 +580,10 @@ function Lightbox({
             <ChevronLeft size={28} />
           </button>
         )}
-        <div className="relative inline-flex max-h-full max-w-full min-h-0 items-center justify-center">
-          <img
-            src={current.url}
+        <div className="relative inline-flex max-h-full max-w-full min-h-0 items-center justify-center select-none protected-photo">
+          <ProtectedImage
+            src={current.fullUrl || current.url}
+            fallbackSrc={current.originalUrl}
             alt={`${title} — photo ${index + 1}`}
             className="max-h-full max-w-full object-contain"
           />
