@@ -4,6 +4,8 @@ import type { Property } from '@/types';
 import { formatPrice, formatSurface, propertyLocation, cn } from '@/lib/format';
 import { CATEGORY_MAP, TRANSACTION_LABEL, AVAILABILITY_LABEL } from '@/lib/constants';
 import { PropertyPhotoWatermark } from '@/components/ui/PropertyPhotoWatermark';
+import { ProtectedImage } from '@/components/ui/ProtectedImage';
+import { getProtectedImageUrl } from '@/lib/supabase';
 
 interface PropertyCardProps {
   property: Property;
@@ -12,7 +14,8 @@ interface PropertyCardProps {
 
 export function PropertyCard({ property, className }: PropertyCardProps) {
   const p = property;
-  const cover = pickCoverImage(p);
+  const coverOriginal = pickCoverImage(p);
+  const cover = coverOriginal ? getProtectedImageUrl(coverOriginal, 'card') : null;
   const categoryLabel = CATEGORY_MAP[p.category]?.singular || p.category;
   const isAvailable = p.availability_status === 'available';
   const href = `/biens/${p.slug}`;
@@ -25,11 +28,12 @@ export function PropertyCard({ property, className }: PropertyCardProps) {
         className
       )}
     >
-      <div className="relative aspect-[4/3] overflow-hidden bg-sand-100">
+      <div className="relative aspect-[4/3] overflow-hidden bg-sand-100 select-none protected-photo" onContextMenu={(e) => e.preventDefault()}>
         {cover ? (
           <>
-            <img
+            <ProtectedImage
               src={cover}
+              fallbackSrc={coverOriginal || undefined}
               alt={p.title}
               loading="lazy"
               decoding="async"
