@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Mail, ArrowLeft, CheckCircle2 } from 'lucide-react';
+import { BrandLogo } from '@/components/ui/BrandLogo';
 import { Seo } from '@/components/seo/Seo';
 import { useAuth } from '@/context/AuthContext';
 import { Spinner } from '@/components/ui/Spinner';
@@ -36,9 +37,8 @@ export function AdminForgotPasswordPage() {
         <div className="flex-1 flex items-center justify-center px-4 py-10">
           <div className="w-full max-w-[460px]">
             <div className="text-center mb-8">
-              <Link to="/" className="inline-flex flex-col leading-none items-center">
-                <span className="font-serif text-[30px] font-semibold tracking-[0.08em] text-navy-900">CENTRAL</span>
-                <span className="mt-1.5 text-[10px] font-semibold tracking-[0.36em] uppercase text-sand-500">Immobilier</span>
+              <Link to="/" className="inline-flex items-center justify-center" aria-label="CENTRAL IMMOBILIER - Accueil">
+                <BrandLogo variant="navy" className="h-14 sm:h-16" loading="eager" fetchPriority="high" />
               </Link>
               <p className="mt-6 text-[11px] font-semibold tracking-[0.2em] uppercase text-sand-500">Espace d'administration</p>
               <h1 className="mt-3 font-serif text-3xl sm:text-4xl text-navy-900">Mot de passe oublié</h1>

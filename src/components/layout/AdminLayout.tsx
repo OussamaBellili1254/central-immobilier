@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '@/context/AuthContext';
 import { Seo } from '@/components/seo/Seo';
+import { BrandLogo } from '@/components/ui/BrandLogo';
 import { cn } from '@/lib/format';
 
 const NAV_ITEMS = [
@@ -42,9 +43,8 @@ export function AdminLayout() {
       {/* Desktop sidebar */}
       <aside className="hidden lg:fixed lg:inset-y-0 lg:left-0 lg:z-40 lg:flex lg:w-[280px] lg:flex-col bg-navy-950 text-white">
         <div className="px-7 py-7 border-b border-white/10">
-          <Link to="/" className="inline-flex flex-col leading-none">
-            <span className="font-serif text-[26px] font-semibold tracking-[0.08em] text-white">CENTRAL</span>
-            <span className="mt-1.5 text-[10px] font-semibold tracking-[0.36em] uppercase text-white/50">Immobilier</span>
+          <Link to="/" className="inline-flex items-center" aria-label="CENTRAL IMMOBILIER - Accueil">
+            <BrandLogo variant="light" className="h-11" loading="eager" />
           </Link>
           <p className="mt-5 text-[11px] tracking-[0.16em] uppercase text-white/35">Espace d'administration</p>
         </div>
@@ -91,9 +91,8 @@ export function AdminLayout() {
       {/* Mobile top bar */}
       <header className="lg:hidden sticky top-0 z-40 bg-navy-950 text-white safe-top">
         <div className="flex items-center justify-between gap-4 px-4 h-[60px]">
-          <Link to="/admin" className="flex flex-col leading-none">
-            <span className="font-serif text-[20px] font-semibold tracking-[0.08em] text-white">CENTRAL</span>
-            <span className="mt-1 text-[8px] font-semibold tracking-[0.32em] uppercase text-white/50">Immobilier</span>
+          <Link to="/admin" className="inline-flex items-center" aria-label="CENTRAL IMMOBILIER - Administration">
+            <BrandLogo variant="light" className="h-8" loading="eager" />
           </Link>
           <div className="flex items-center gap-2">
             <Link

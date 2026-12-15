@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { Seo } from '@/components/seo/Seo';
 import { buildBreadcrumbSchema, buildOrganizationSchema, buildWebPageSchema, buildWebsiteSchema } from '@/lib/seo';
+import { BrandLogo } from '@/components/ui/BrandLogo';
 import { useSiteSettings } from '@/hooks/useSiteSettings';
 import { supabase, supabaseConfigured } from '@/lib/supabase';
 import type { Property } from '@/types';
@@ -756,10 +757,7 @@ function AboutTeaser() {
           />
           <div className="absolute inset-0 bg-navy-950/5" />
           <div className="absolute bottom-6 left-6 sm:bottom-8 sm:left-8 bg-white/95 backdrop-blur px-6 py-5 max-w-[280px] shadow-soft">
-            <p className="font-serif text-3xl text-navy-900">CENTRAL</p>
-            <p className="mt-1 text-[10px] font-semibold tracking-[0.3em] uppercase text-sand-500">
-              Immobilier
-            </p>
+            <BrandLogo variant="navy" className="h-10 sm:h-12" loading="lazy" />
             <p className="mt-4 text-sm text-sand-600 leading-relaxed">
               L'immobilier en Tunisie, avec exigence et proximité.
             </p>

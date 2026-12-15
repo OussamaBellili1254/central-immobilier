@@ -6,6 +6,8 @@ const DIST = path.join(ROOT, 'dist');
 const SITE_URL = (process.env.VITE_SITE_URL || process.env.SITE_URL || 'https://central-immobilier.vercel.app').replace(/\/$/, '');
 const SITE_NAME = 'CENTRAL IMMOBILIER';
 const DEFAULT_IMAGE = 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=1600&auto=format&fit=crop';
+const LOGO_SRC = '/central-immobilier-logo.png';
+const LOGO_URL = `${SITE_URL}${LOGO_SRC}`;
 
 function loadDotEnv() {
   const envPath = path.join(ROOT, '.env');
@@ -200,8 +202,8 @@ function organizationSchema() {
     '@id': `${SITE_URL}/#organization`,
     name: SITE_NAME,
     url: SITE_URL,
-    image: `${SITE_URL}/central-immobilier-logo.png`,
-    logo: `${SITE_URL}/central-immobilier-logo.png`,
+    image: LOGO_URL,
+    logo: LOGO_URL,
     telephone: '+216 20 320 948',
     email: 'oussamabellili@outlook.com',
     description: "CENTRAL IMMOBILIER est une agence immobilière en Tunisie spécialisée dans la vente et la location de biens résidentiels et professionnels.",
@@ -267,7 +269,7 @@ function propertySchema(property, imageUrl) {
     .sort((a, b) => (a.is_cover === b.is_cover ? (a.sort_order || 0) - (b.sort_order || 0) : a.is_cover ? -1 : 1))
     .map((img) => img.url)
     .filter(Boolean);
-  const mainImage = imageUrl || images[0] || `${SITE_URL}/central-immobilier-logo.png`;
+  const mainImage = imageUrl || images[0] || LOGO_URL;
 
   return {
     '@context': 'https://schema.org',
