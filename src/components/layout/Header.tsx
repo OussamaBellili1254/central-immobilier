@@ -4,6 +4,7 @@ import { Menu, X, Phone, ArrowRight } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { cn } from '@/lib/format';
 import { useSiteSettings } from '@/hooks/useSiteSettings';
+import { BrandLogo } from '@/components/ui/BrandLogo';
 
 const NAV_LINKS = [
   { label: 'Accueil', to: '/' },
@@ -58,7 +59,12 @@ export function Header() {
         <div className="flex h-[64px] items-center justify-between gap-4 sm:h-[72px] lg:h-[84px]">
           {/* Logo */}
           <Link to="/" className="relative z-10 flex items-center gap-3 flex-shrink-0" aria-label="CENTRAL IMMOBILIER - Accueil">
-            <BrandMark light={transparent} />
+            <BrandLogo
+              variant={transparent ? 'light' : 'navy'}
+              className="h-10 sm:h-[52px] lg:h-[60px] transition-[filter,opacity] duration-300"
+              loading="eager"
+              fetchPriority="high"
+            />
           </Link>
 
           {/* Desktop nav */}
@@ -231,20 +237,3 @@ function isNavActive(to: string, pathname: string, search: string): boolean {
   return pathname === toPath || pathname.startsWith(toPath + '/');
 }
 
-function BrandMark({ light }: { light: boolean }) {
-  return (
-    <img
-      src="/central-immobilier-logo.png"
-      alt="CENTRAL IMMOBILIER"
-      className="h-10 sm:h-[52px] lg:h-[60px] w-auto select-none transition-[filter,opacity] duration-300"
-      style={{
-        filter: light
-          ? 'drop-shadow(0 1px 10px rgba(0,0,0,0.18))'
-          : 'brightness(0) saturate(100%) invert(11%) sepia(52%) saturate(686%) hue-rotate(173deg) brightness(94%) contrast(95%)',
-      }}
-      draggable={false}
-      decoding="async"
-      fetchPriority="high"
-    />
-  );
-}

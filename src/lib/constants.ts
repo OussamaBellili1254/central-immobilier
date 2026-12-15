@@ -12,6 +12,9 @@ export const BRAND = {
   city: 'Tunis',
 };
 
+export const BRAND_LOGO_SRC = '/central-immobilier-logo.png';
+export const BRAND_LOGO_ALT = 'CENTRAL IMMOBILIER';
+
 export const CATEGORIES: { value: PropertyCategory; label: string; singular: string }[] = [
   { value: 'appartement', label: 'Appartements', singular: 'Appartement' },
   { value: 'villa', label: 'Villas', singular: 'Villa' },

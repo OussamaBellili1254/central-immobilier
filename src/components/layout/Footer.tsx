@@ -4,6 +4,7 @@ import { Phone, Mail, MapPin, ArrowUpRight } from 'lucide-react';
 import { useSiteSettings } from '@/hooks/useSiteSettings';
 import { CATEGORIES } from '@/lib/constants';
 import { getWhatsAppLink } from '@/lib/format';
+import { BrandLogo } from '@/components/ui/BrandLogo';
 
 const NAV = [
   { label: 'Accueil', to: '/' },
@@ -26,12 +27,10 @@ export function Footer() {
           {/* Brand */}
           <div className="lg:col-span-4">
             <Link to="/" className="inline-flex" aria-label="CENTRAL IMMOBILIER - Accueil">
-              <img
-                src="/central-immobilier-logo.png"
-                alt="CENTRAL IMMOBILIER"
-                className="h-14 sm:h-16 w-auto select-none"
+              <BrandLogo
+                variant="light"
+                className="h-12 sm:h-14 lg:h-16"
                 loading="lazy"
-                decoding="async"
                 draggable={false}
               />
             </Link>

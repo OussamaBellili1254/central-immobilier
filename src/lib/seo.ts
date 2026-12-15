@@ -1,5 +1,5 @@
 import { SITE_NAME, SITE_URL, toAbsoluteUrl } from '@/components/seo/Seo';
-import { BRAND } from '@/lib/constants';
+import { BRAND, BRAND_LOGO_SRC } from '@/lib/constants';
 import type { Property } from '@/types';
 import { formatPrice, propertyLocation } from '@/lib/format';
 import { CATEGORY_MAP, TRANSACTION_LABEL } from '@/lib/constants';
@@ -34,8 +34,8 @@ export function buildOrganizationSchema(settings: SiteInfo) {
     '@id': `${SEO_SITE_URL}/#organization`,
     name: settings.agency_name || BRAND.name,
     url: SEO_SITE_URL,
-    image: toAbsoluteUrl('/central-immobilier-logo.png'),
-    logo: toAbsoluteUrl('/central-immobilier-logo.png'),
+    image: toAbsoluteUrl(BRAND_LOGO_SRC),
+    logo: toAbsoluteUrl(BRAND_LOGO_SRC),
     description:
       settings.description ||
       "CENTRAL IMMOBILIER est une agence immobilière en Tunisie spécialisée dans la vente et la location de biens résidentiels et professionnels.",
@@ -166,7 +166,7 @@ export function buildPropertySchema(property: Property, imageUrl?: string) {
     .map((img) => img.url)
     .filter(Boolean);
 
-  const mainImage = imageUrl || images[0] || toAbsoluteUrl('/central-immobilier-logo.png');
+  const mainImage = imageUrl || images[0] || toAbsoluteUrl(BRAND_LOGO_SRC);
 
   return {
     '@context': 'https://schema.org',

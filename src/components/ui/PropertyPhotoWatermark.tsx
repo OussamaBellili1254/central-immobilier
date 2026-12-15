@@ -1,38 +1,41 @@
+import { BRAND_LOGO_ALT, BRAND_LOGO_SRC } from '@/lib/constants';
 import { cn } from '@/lib/format';
 
-type Props = {
-  /** Optional extra classes for the overlay wrapper (e.g. to adjust z-index in lightbox). */
+type PropertyPhotoWatermarkProps = {
   className?: string;
-  /** Size variant. Default fits standard cards/galleries; 'sm' for thumbnails. */
-  size?: 'sm' | 'md';
+  size?: 'default' | 'sm';
 };
 
 /**
- * Visual watermark overlay for property photographs.
+ * Visual anti-copy watermark for property photos.
  * Renders the official CENTRAL IMMOBILIER logo centered over the image container.
- * The parent container must be positioned (relative/absolute/fixed) and overflow-hidden.
- * Pointer-events are disabled so it never blocks clicks, swipes, zoom, or lightbox controls.
+ * This is a visual overlay only — it does NOT modify the original image file.
  */
-export function PropertyPhotoWatermark({ className, size = 'md' }: Props) {
+export function PropertyPhotoWatermark({ className, size = 'default' }: PropertyPhotoWatermarkProps) {
+  const sizeClasses = size === 'sm' ? 'w-[26%] min-w-[52px] max-w-[110px]' : 'w-[22%] min-w-[90px] max-w-[240px]';
+
   return (
     <div
       aria-hidden="true"
       className={cn(
-        'pointer-events-none absolute inset-0 z-[5] flex select-none items-center justify-center',
-        className,
+        'pointer-events-none absolute inset-0 z-10 flex items-center justify-center select-none',
+        className
       )}
     >
       <img
-        src="/central-immobilier-logo.png"
+        src={BRAND_LOGO_SRC}
         alt=""
+        width={1774}
+        height={887}
         draggable={false}
-        loading="eager"
+        loading="lazy"
         decoding="async"
-        className={cn(
-          'h-auto object-contain',
-          size === 'sm' ? 'w-[28%] min-w-[28px] max-w-[90px]' : 'w-[22%] min-w-[64px] max-w-[260px]',
-        )}
-        style={{ opacity: 0.18 }}
+        className={cn('h-auto object-contain opacity-[0.18]', sizeClasses)}
+        style={{
+          // White mark with a dark halo so it stays visible on both light and dark photos.
+          filter:
+            'brightness(0) invert(1) drop-shadow(0 0 1px rgba(0,0,0,0.75)) drop-shadow(0 0 4px rgba(0,0,0,0.25))',
+        }}
       />
     </div>
   );
