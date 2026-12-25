@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
 import { MapPin, BedDouble, Bath, Maximize, ArrowUpRight } from 'lucide-react';
 import type { Property } from '@/types';
@@ -31,15 +32,21 @@ export function PropertyCard({ property, className }: PropertyCardProps) {
       <div className="relative aspect-[4/3] overflow-hidden bg-sand-100 select-none protected-photo" onContextMenu={(e) => e.preventDefault()}>
         {cover ? (
           <>
-            <ProtectedImage
-              src={cover}
-              fallbackSrc={coverOriginal || undefined}
-              alt={`${p.title} — ${categoryLabel} ${TRANSACTION_LABEL[p.transaction_type].toLowerCase()} à ${propertyLocation(p.city, p.neighborhood)}`}
-              loading="lazy"
-              decoding="async"
-              className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-            />
+            <motion.div
+              className="h-full w-full"
+              whileHover={{ scale: 1.06 }}
+              transition={{ duration: 0.7, ease: [0.25, 0.1, 0.25, 1] }}
+            >
+              <ProtectedImage
+                src={cover}
+                fallbackSrc={coverOriginal || undefined}
+                alt={`${p.title} — ${categoryLabel} ${TRANSACTION_LABEL[p.transaction_type].toLowerCase()} à ${propertyLocation(p.city, p.neighborhood)}`}
+                loading="lazy"
+                decoding="async"
+                className="h-full w-full object-cover"
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              />
+            </motion.div>
             <PropertyPhotoWatermark />
           </>
         ) : (
