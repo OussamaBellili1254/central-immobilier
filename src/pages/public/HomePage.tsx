@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { Reveal, Stagger, StaggerItem } from '@/components/motion/reveal';
+import { Reveal, Stagger, StaggerItem, ImageReveal } from '@/components/motion/reveal';
+import { ParallaxImage } from '@/components/motion/Parallax';
 import {
   ArrowRight,
   ArrowUpRight,

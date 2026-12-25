@@ -195,3 +195,63 @@ export function MotionDiv(props: HTMLMotionProps<'div'> & { className?: string }
   const { className, ...rest } = props;
   return <motion.div className={cn(className)} {...rest} />;
 }
+
+type ImageRevealProps = {
+  src: string;
+  alt: string;
+  className?: string;
+  imgClassName?: string;
+  delay?: number;
+  direction?: 'up' | 'down' | 'left' | 'right';
+};
+
+/**
+ * Image reveal with animated mask (clip-path) on scroll into view.
+ */
+export function ImageReveal({
+  src,
+  alt,
+  className,
+  imgClassName,
+  delay = 0,
+  direction = 'up',
+}: ImageRevealProps) {
+  const reduce = useReducedMotion();
+  const clipFrom =
+    direction === 'up'
+      ? 'inset(100% 0% 0% 0%)'
+      : direction === 'down'
+        ? 'inset(0% 0% 100% 0%)'
+        : direction === 'left'
+          ? 'inset(0% 100% 0% 0%)'
+          : 'inset(0% 0% 0% 100%)';
+
+  if (reduce) {
+    return (
+      <div className={className}>
+        <img src={src} alt={alt} className={imgClassName} />
+      </div>
+    );
+  }
+
+  return (
+    <motion.div
+      className={className}
+      style={{ overflow: 'hidden' }}
+      initial={{ clipPath: clipFrom }}
+      whileInView={{ clipPath: 'inset(0% 0% 0% 0%)' }}
+      viewport={{ once: true, amount: 0.25 }}
+      transition={{ duration: 1.1, delay, ease: [0.22, 1, 0.36, 1] }}
+    >
+      <motion.img
+        src={src}
+        alt={alt}
+        className={imgClassName}
+        initial={{ scale: 1.15 }}
+        whileInView={{ scale: 1 }}
+        viewport={{ once: true, amount: 0.25 }}
+        transition={{ duration: 1.6, delay, ease: [0.22, 1, 0.36, 1] }}
+      />
+    </motion.div>
+  );
+}
